@@ -1,7 +1,7 @@
-import styled, { css, keyframes } from 'styled-components';
-import { Link } from 'react-router-dom';
-import type { ButtonVariant, ButtonSize } from './types';
-import AppTheme from '@/lib/theme';
+import styled, { css, keyframes } from "styled-components";
+import { Link } from "react-router-dom";
+import type { ButtonVariant, ButtonSize } from "./types";
+import AppTheme from "@/styles/theme";
 
 // Loading spinner animation
 const spin = keyframes`
@@ -14,7 +14,7 @@ const baseButtonStyles = css`
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: ${AppTheme.spacing['08']};
+  gap: ${AppTheme.spacing["08"]};
   border: 1px solid transparent;
   font-family: ${AppTheme.typography.fontFamily.body};
   font-weight: 500;
@@ -41,30 +41,30 @@ const baseButtonStyles = css`
 // Size variants
 const sizeStyles = {
   small: css`
-    padding: ${AppTheme.spacing['08']} ${AppTheme.spacing['12']};
-    ${AppTheme.typography.label['14/semibold']};
+    padding: ${AppTheme.spacing["08"]} ${AppTheme.spacing["12"]};
+    ${AppTheme.typography.label["14/semibold"]};
     min-height: 32px;
-    
+
     .icon {
       width: 14px;
       height: 14px;
     }
   `,
   medium: css`
-    padding: ${AppTheme.spacing['12']} ${AppTheme.spacing['16']};
-    ${AppTheme.typography.label['16/semibold']};
+    padding: ${AppTheme.spacing["12"]} ${AppTheme.spacing["16"]};
+    ${AppTheme.typography.label["16/semibold"]};
     min-height: 40px;
-    
+
     .icon {
       width: 16px;
       height: 16px;
     }
   `,
   large: css`
-    padding: ${AppTheme.spacing['16']} ${AppTheme.spacing['24']};
-    ${AppTheme.typography.label['16/semibold']};
+    padding: ${AppTheme.spacing["16"]} ${AppTheme.spacing["24"]};
+    ${AppTheme.typography.label["16/semibold"]};
     min-height: 48px;
-    
+
     .icon {
       width: 18px;
       height: 18px;
@@ -79,21 +79,22 @@ const getVariantStyles = (
   hoverBgColor: string,
   activeBgColor: string,
   borderColor?: string,
-  focusRingColor?: string
+  focusRingColor?: string,
 ) => css`
   background-color: ${bgColor};
   color: ${textColor};
-  border-color: ${borderColor || bgColor};
-  --focus-ring: ${focusRingColor || bgColor};
+  border-color: ${borderColor ?? bgColor};
+
+  --focus-ring: ${focusRingColor ?? bgColor};
 
   &:hover:not(:disabled) {
     background-color: ${hoverBgColor};
-    border-color: ${borderColor || hoverBgColor};
+    border-color: ${borderColor ?? hoverBgColor};
   }
 
   &:active:not(:disabled) {
     background-color: ${activeBgColor};
-    border-color: ${borderColor || activeBgColor};
+    border-color: ${borderColor ?? activeBgColor};
   }
 `;
 
@@ -115,8 +116,22 @@ export const StyledButton = styled.button<{
 }>`
   ${baseButtonStyles}
   ${({ $size }) => sizeStyles[$size]}
-  ${({ $bgColor, $textColor, $hoverBgColor, $activeBgColor, $borderColor, $focusRingColor }) =>
-    getVariantStyles($bgColor, $textColor, $hoverBgColor, $activeBgColor, $borderColor, $focusRingColor)}
+  ${({
+    $bgColor,
+    $textColor,
+    $hoverBgColor,
+    $activeBgColor,
+    $borderColor,
+    $focusRingColor,
+  }) =>
+    getVariantStyles(
+      $bgColor,
+      $textColor,
+      $hoverBgColor,
+      $activeBgColor,
+      $borderColor,
+      $focusRingColor,
+    )}
   
   ${({ $fullWidth }) =>
     $fullWidth &&
@@ -128,9 +143,9 @@ export const StyledButton = styled.button<{
     $loading &&
     css`
       color: transparent;
-      
+
       &::after {
-        content: '';
+        content: "";
         position: absolute;
         width: 16px;
         height: 16px;
@@ -170,8 +185,22 @@ export const StyledLinkButton = styled(Link)<{
 }>`
   ${baseButtonStyles}
   ${({ $size }) => sizeStyles[$size]}
-  ${({ $bgColor, $textColor, $hoverBgColor, $activeBgColor, $borderColor, $focusRingColor }) =>
-    getVariantStyles($bgColor, $textColor, $hoverBgColor, $activeBgColor, $borderColor, $focusRingColor)}
+  ${({
+    $bgColor,
+    $textColor,
+    $hoverBgColor,
+    $activeBgColor,
+    $borderColor,
+    $focusRingColor,
+  }) =>
+    getVariantStyles(
+      $bgColor,
+      $textColor,
+      $hoverBgColor,
+      $activeBgColor,
+      $borderColor,
+      $focusRingColor,
+    )}
   
   ${({ $fullWidth }) =>
     $fullWidth &&
@@ -184,9 +213,9 @@ export const StyledLinkButton = styled(Link)<{
     css`
       color: transparent;
       pointer-events: none;
-      
+
       &::after {
-        content: '';
+        content: "";
         position: absolute;
         width: 16px;
         height: 16px;
@@ -203,7 +232,7 @@ export const IconWrapper = styled.span`
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  
+
   svg {
     width: 1em;
     height: 1em;

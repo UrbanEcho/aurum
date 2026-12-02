@@ -3,7 +3,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { Link, useParams } from "react-router-dom";
 
-import { useColor } from "@/providers/theme-provider";
+import { useColor } from "@/providers/theme-hooks";
 import { getCityBySlug } from "./city-content";
 
 const PageContainer = styled.div<{ $bgColor: string }>`

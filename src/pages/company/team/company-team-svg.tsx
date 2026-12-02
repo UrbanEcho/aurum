@@ -1,4 +1,4 @@
-import { useColor } from "@/providers/theme-provider";
+import { useColor } from "@/providers/theme-hooks";
 import { BaseSvgContainer } from "./company-team-section.styled";
 
 export default function CompanyTeamSVG() {

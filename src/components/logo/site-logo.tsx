@@ -1,8 +1,8 @@
 import styled from "styled-components";
 import { Link } from "react-router-dom";
 
-import { useTheme } from "@/providers/theme-provider";
-import { urbanEchoDarkBG, urbanEchoPrimary } from "@/assets";
+import { useTheme } from "@/providers/theme-hooks";
+import { urbanEchoDarkBG, urbanEchoPrimary } from "@/assets/index.ts";
 
 const LogoContainer = styled(Link)`
   display: flex;
@@ -13,9 +13,9 @@ const LogoContainer = styled(Link)`
   }
 `;
 
-type HeaderLogoProps = {
+interface HeaderLogoProps {
   className?: string;
-};
+}
 
 export default function SiteLogo(props: HeaderLogoProps) {
   const { theme } = useTheme();

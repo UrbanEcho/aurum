@@ -4,14 +4,14 @@ import {
   ProductUsecaseMainContainer,
   ProductUseCaseSectionContainer,
 } from "./product-use-case-section.styled";
-import { useColor } from "@/providers/theme-provider";
+import { useColor } from "@/providers/theme-hooks";
 
 import { LinkButton } from "@/components/ui/button";
 import {
   BuildingOfficeIcon,
   CompassToolIcon,
   GlobeHemisphereWestIcon,
-} from "@phosphor-icons/react";
+} from "@/components/icons/index";
 
 export default function ProductUseCaseSection() {
   const caseCardBorderColor = useColor("border.border-tertiary");
@@ -66,7 +66,7 @@ export default function ProductUseCaseSection() {
               </p>
             </div>
             <LinkButton to="/blog/read" size="medium" variant="secondary">
-              Test a scenario
+              Test a locale
             </LinkButton>
           </CaseCardContainer>
           <CaseCardContainer

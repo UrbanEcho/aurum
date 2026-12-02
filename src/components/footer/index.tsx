@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
 
-import { footerImg } from "@/assets";
+import { footerImg } from "@/assets/index";
 import SiteLogo from "@/components/logo/site-logo";
-import useShowFooter from "@/lib/hooks/use-show-footer";
-import { useColor } from "@/providers/theme-provider";
+import useShowFooter from "@/hooks/use-show-footer";
+import { useColor } from "@/providers/theme-hooks";
 import {
   FooterContainer,
   FooterContent,
@@ -12,11 +12,11 @@ import {
   FooterMapBottom,
 } from "./footer.styled";
 
-type QuickLink = {
+interface QuickLink {
   type: "link" | "email" | "phone" | "external-link";
   label: string;
   href: string;
-};
+}
 type QuickLinkCategory = "quick" | "contact" | "legal";
 
 const quickLinks: Record<QuickLinkCategory, QuickLink[]> = {
@@ -41,12 +41,12 @@ const quickLinks: Record<QuickLinkCategory, QuickLink[]> = {
     {
       type: "email",
       label: "Email Us",
-      href: "mailto:info@urbanecho.io",
+      href: "mailto:info@urbanecho.com",
     },
     {
-      type: "external-link",
-      label: "LinkedIn",
-      href: "https://www.linkedin.com/company/urbanecholab/",
+      type: "phone",
+      label: "Call Us",
+      href: "tel:+1234567890",
     },
   ],
   legal: [
@@ -121,7 +121,7 @@ export default function Footer() {
           <p>© UrbanEcho {currentYear}. All Rights Reserved</p>
         </FooterContentBottomLegal>
       </FooterContent>
-      <FooterMapBottom bgImgPath={footerImg} />
+      <FooterMapBottom $bgImgPath={footerImg} />
     </FooterContainer>
   ) : null;
 }

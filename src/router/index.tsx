@@ -1,126 +1,71 @@
-import type { RouteObject } from "react-router-dom";
 import { lazy } from "react";
-import BaseLayout from "@/components/layouts/base-layout";
-import { LazyWrapper } from "./component-loader";
-import { SingleBlogPage } from "@/pages/single-blog";
+import { createBrowserRouter } from "react-router-dom";
 
-// Lazy load page components
+import { RootLayout, type RouteMeta } from "./root-layout";
+
+const NotFoundPage = lazy(() => import("@/pages/error/not-found-page"));
+const RouteErrorPage = lazy(() => import("@/pages/error/route-error-page"));
 const LandingPage = lazy(() => import("@/pages/landing"));
-const CompanyPage = lazy(() => import("@/pages/company"));
-const ForgotPasswordPage = lazy(() => import("@/pages/forgot-password"));
-const NewPasswordPage = lazy(() => import("@/pages/new-password"));
 const ProductPage = lazy(() => import("@/pages/product"));
-const BlogIndex = lazy(() => import("@/pages/blog"));
-const LoginPage = lazy(() => import("@/pages/login"));
-const ScheduleDemo = lazy(() => import("@/pages/schedule-demo"));
-const ScheduleDemoSuccess = lazy(() => import("@/pages/schedule-demo-success"));
-const TermsOfService = lazy(() => import("@/pages/terms-of-service"));
-const PrivacyPolicy = lazy(() => import("@/pages/privacy-policy"));
+const CompanyPage = lazy(() => import("@/pages/company"));
+const BlogPage = lazy(() => import("@/pages/blog"));
+const SingleBlogPage = lazy(() =>
+  import("@/pages/single-blog/index").then((module) => ({
+    default: module.SingleBlogPage,
+  })),
+);
+const TermsOfServicePage = lazy(() => import("@/pages/terms-of-service"));
+const PrivacyPolicyPage = lazy(() => import("@/pages/privacy-policy"));
 
-const routes: RouteObject[] = [
+const routes = [
   {
-    path: "/",
-    element: <BaseLayout />,
+    element: <RootLayout />,
+    errorElement: <RouteErrorPage />,
     children: [
       {
         path: "/",
-        index: true,
-        element: (
-          <LazyWrapper>
-            <LandingPage />
-          </LazyWrapper>
-        ),
-      },
-      {
-        path: "/company",
-        element: (
-          <LazyWrapper>
-            <CompanyPage />
-          </LazyWrapper>
-        ),
-      },
-      {
-        path: "/forgot-password",
-        element: (
-          <LazyWrapper>
-            <ForgotPasswordPage />
-          </LazyWrapper>
-        ),
-      },
-      {
-        path: "/new-password",
-        element: (
-          <LazyWrapper>
-            <NewPasswordPage />
-          </LazyWrapper>
-        ),
+        element: <LandingPage />,
+        handle: { title: "Home" } satisfies RouteMeta,
       },
       {
         path: "/product",
-        element: (
-          <LazyWrapper>
-            <ProductPage />
-          </LazyWrapper>
-        ),
+        element: <ProductPage />,
+        handle: { title: "Product" } satisfies RouteMeta,
+      },
+      {
+        path: "/company",
+        element: <CompanyPage />,
+        handle: { title: "Company" } satisfies RouteMeta,
       },
       {
         path: "/blog",
-        element: (
-          <LazyWrapper>
-            <BlogIndex />
-          </LazyWrapper>
-        ),
+        element: <BlogPage />,
+        handle: { title: "Blog" } satisfies RouteMeta,
       },
       {
         path: "/blog/:blogSlug",
-        element: (
-          <LazyWrapper>
-            <SingleBlogPage />
-          </LazyWrapper>
-        ),
-      },
-      {
-        path: "/login",
-        element: (
-          <LazyWrapper>
-            <LoginPage />
-          </LazyWrapper>
-        ),
-      },
-      {
-        path: "/schedule-demo",
-        element: (
-          <LazyWrapper>
-            <ScheduleDemo />
-          </LazyWrapper>
-        ),
-      },
-      {
-        path: "/schedule-demo-success",
-        element: (
-          <LazyWrapper>
-            <ScheduleDemoSuccess />
-          </LazyWrapper>
-        ),
-      },
-      {
-        path: "/terms-of-service",
-        element: (
-          <LazyWrapper>
-            <TermsOfService />
-          </LazyWrapper>
-        ),
+        element: <SingleBlogPage />,
+        handle: { title: "Blog" } satisfies RouteMeta,
       },
       {
         path: "/privacy-policy",
-        element: (
-          <LazyWrapper>
-            <PrivacyPolicy />
-          </LazyWrapper>
-        ),
+        element: <PrivacyPolicyPage />,
+        handle: { title: "Privacy Policy" } satisfies RouteMeta,
+      },
+      {
+        path: "/terms-of-service",
+        element: <TermsOfServicePage />,
+        handle: { title: "Terms of Service" } satisfies RouteMeta,
+      },
+      {
+        path: "*",
+        element: <NotFoundPage />,
+        handle: { title: "Page Not Found" } satisfies RouteMeta,
       },
     ],
   },
 ];
 
-export default routes;
+const router = createBrowserRouter(routes);
+
+export default router;

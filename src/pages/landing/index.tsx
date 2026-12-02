@@ -1,7 +1,7 @@
 import styled from "styled-components";
 
 import MapCta from "@/components/map-cta";
-import { useColor } from "@/providers/theme-provider";
+import { useColor } from "@/providers/theme-hooks";
 import HomeHeroSection from "./hero/home-hero-section";
 import HomePartnersLogo from "./partners/home-partners-logo";
 import HomeBenefitsSection from "./benefits/home-benefits-section";

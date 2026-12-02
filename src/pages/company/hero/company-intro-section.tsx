@@ -1,9 +1,9 @@
-import { companyIntroImg } from "@/assets";
+import { companyIntroImg } from "@/assets/index";
 import {
   BaseCompanyIntroContainer,
   CompanyIntroContent,
 } from "./company-intro-section.styled";
-import { useColor } from "@/providers/theme-provider";
+import { useColor } from "@/providers/theme-hooks";
 
 export default function CompanyIntroSection() {
   return (

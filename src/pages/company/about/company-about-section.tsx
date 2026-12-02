@@ -1,9 +1,9 @@
-import { companyMissionImg } from "@/assets";
+import { companyMissionImg } from "@/assets/index";
 import {
   BaseCompanyAboutContainer,
   CompanyAboutContent,
 } from "./company-about-section.styled";
-import { useColor } from "@/providers/theme-provider";
+import { useColor } from "@/providers/theme-hooks";
 
 export default function CompanyAboutSection() {
   return (

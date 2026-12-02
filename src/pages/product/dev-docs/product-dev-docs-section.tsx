@@ -1,6 +1,6 @@
-import { BroadcastIcon } from "@phosphor-icons/react";
+import { BroadcastIcon } from "@/components/icons/index";
 import { LinkButton } from "@/components/ui/button";
-import { useColor } from "@/providers/theme-provider";
+import { useColor } from "@/providers/theme-hooks";
 import {
   BaseDocsContainer,
   ProductDevDocsSectionContainer,
@@ -29,8 +29,8 @@ export default function ProductDevDocsSection() {
               <h2>Publish & Share Models</h2>
               <p>
                 Become a publisher. Access guidelines and APIs to create,
-                validate, and share reusable scenario models on our
-                collaborative platform.
+                validate, and share reusable locale models on our collaborative
+                platform.
               </p>
             </div>
             <LinkButton to="/blog/read" size="medium" variant="secondary">
@@ -57,8 +57,8 @@ export default function ProductDevDocsSection() {
               <h2>Publish & Share Models</h2>
               <p>
                 Become a publisher. Access guidelines and APIs to create,
-                validate, and share reusable scenario models on our
-                collaborative platform.
+                validate, and share reusable locale models on our collaborative
+                platform.
               </p>
             </div>
             <LinkButton to="/blog/read" size="medium" variant="secondary">

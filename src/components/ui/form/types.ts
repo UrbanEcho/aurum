@@ -1,16 +1,30 @@
-// Form component types and interfaces
-import type { ReactNode } from 'react';
+/** Form component types and interfaces */
+import type * as React from "react";
+import type { ReactNode } from "react";
 
-// Base form field sizes
-export type FormFieldSize = 'small' | 'medium' | 'large';
+/** Available sizes for form fields */
+export type FormFieldSize = "small" | "medium" | "large";
 
-// Form field states  
-export type FormFieldState = 'default' | 'focus' | 'hover' | 'filled' | 'disabled' | 'invalid';
+/** Visual states that form fields can be in */
+export type FormFieldState =
+  | "default"
+  | "focus"
+  | "hover"
+  | "filled"
+  | "disabled"
+  | "invalid";
 
-// Input types
-export type InputType = 'text' | 'email' | 'password' | 'tel' | 'url' | 'number' | 'search';
+/** HTML input types supported by the Input component */
+export type InputType =
+  | "text"
+  | "email"
+  | "password"
+  | "tel"
+  | "url"
+  | "number"
+  | "search";
 
-// Base field props that all form components share
+/** Base properties shared by all form field components */
 export interface BaseFieldProps {
   id?: string;
   name?: string;
@@ -18,10 +32,10 @@ export interface BaseFieldProps {
   disabled?: boolean;
   required?: boolean;
   className?: string;
-  'data-testid'?: string;
+  "data-testid"?: string;
 }
 
-// Input component props
+/** Props for the Input component */
 export interface InputProps extends BaseFieldProps {
   type?: InputType;
   value?: string;
@@ -43,7 +57,7 @@ export interface InputProps extends BaseFieldProps {
   onKeyDown?: (event: React.KeyboardEvent<HTMLInputElement>) => void;
 }
 
-// Textarea props
+/** Props for the Textarea component */
 export interface TextareaProps extends BaseFieldProps {
   value?: string;
   defaultValue?: string;
@@ -52,7 +66,7 @@ export interface TextareaProps extends BaseFieldProps {
   minLength?: number;
   rows?: number;
   cols?: number;
-  resize?: 'none' | 'both' | 'horizontal' | 'vertical';
+  resize?: "none" | "both" | "horizontal" | "vertical";
   error?: string | boolean;
   success?: boolean;
   onChange?: (event: React.ChangeEvent<HTMLTextAreaElement>) => void;
@@ -68,7 +82,7 @@ export interface SelectOption {
   icon?: ReactNode;
 }
 
-// Select component props
+/** Props for the Select component */
 export interface SelectProps extends BaseFieldProps {
   options: SelectOption[];
   value?: string;
@@ -84,7 +98,7 @@ export interface SelectProps extends BaseFieldProps {
   onBlur?: () => void;
 }
 
-// Country for phone input
+/** Country information for phone input component */
 export interface Country {
   code: string;
   name: string;
@@ -92,7 +106,7 @@ export interface Country {
   flag: string;
 }
 
-// Phone input props
+/** Props for the PhoneInput component */
 export interface PhoneInputProps extends BaseFieldProps {
   value?: string;
   defaultValue?: string;
@@ -105,18 +119,21 @@ export interface PhoneInputProps extends BaseFieldProps {
   onBlur?: (event: React.FocusEvent<HTMLInputElement>) => void;
 }
 
-// Checkbox props
+/** Props for the Checkbox component */
 export interface CheckboxProps extends BaseFieldProps {
   checked?: boolean;
   defaultChecked?: boolean;
   indeterminate?: boolean;
   value?: string;
   error?: boolean;
-  onChange?: (checked: boolean, event: React.ChangeEvent<HTMLInputElement>) => void;
+  onChange?: (
+    checked: boolean,
+    event: React.ChangeEvent<HTMLInputElement>,
+  ) => void;
   children?: ReactNode;
 }
 
-// Radio button props
+/** Props for the Radio component */
 export interface RadioProps extends BaseFieldProps {
   checked?: boolean;
   defaultChecked?: boolean;
@@ -126,17 +143,17 @@ export interface RadioProps extends BaseFieldProps {
   children?: ReactNode;
 }
 
-// Radio group props
+/** Props for the RadioGroup component */
 export interface RadioGroupProps extends BaseFieldProps {
   value?: string;
   defaultValue?: string;
   error?: string | boolean;
-  orientation?: 'horizontal' | 'vertical';
+  orientation?: "horizontal" | "vertical";
   onChange?: (value: string) => void;
   children: ReactNode;
 }
 
-// Form validation rule
+/** Form field validation rule configuration */
 export interface ValidationRule {
   required?: boolean | string;
   minLength?: { value: number; message: string };
@@ -147,20 +164,34 @@ export interface ValidationRule {
   max?: { value: number; message: string };
 }
 
-// Form field registration
+/** Configuration for registering a form field */
 export interface FieldConfig {
   name: string;
   rules?: ValidationRule;
   defaultValue?: unknown;
 }
 
-// Form context type
+/** React Hook Form context value provided by form state */
 export interface FormContextValue {
   register: (config: FieldConfig) => {
     name: string;
-    onChange: (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => void;
-    onBlur: (event: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => void;
-    ref: (element: HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement | null) => void;
+    onChange: (
+      event: React.ChangeEvent<
+        HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+      >,
+    ) => void;
+    onBlur: (
+      event: React.FocusEvent<
+        HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+      >,
+    ) => void;
+    ref: (
+      element:
+        | HTMLInputElement
+        | HTMLTextAreaElement
+        | HTMLSelectElement
+        | null,
+    ) => void;
   };
   unregister: (name: string) => void;
   setValue: (name: string, value: unknown) => void;
@@ -178,20 +209,22 @@ export interface FormContextValue {
     dirtyFields: Record<string, boolean>;
     touchedFields: Record<string, boolean>;
   };
-  handleSubmit: (onSubmit: (data: Record<string, unknown>) => void) => (event?: React.FormEvent) => Promise<void>;
+  handleSubmit: (
+    onSubmit: (data: Record<string, unknown>) => void,
+  ) => (event?: React.SyntheticEvent<HTMLFormElement>) => Promise<void>;
   reset: (data?: Record<string, unknown>) => void;
   watch: (name?: string | string[]) => unknown;
 }
 
-// Form provider props
+/** Props for the FormProvider component */
 export interface FormProviderProps {
   children: ReactNode;
   defaultValues?: Record<string, unknown>;
-  mode?: 'onChange' | 'onBlur' | 'onSubmit';
-  reValidateMode?: 'onChange' | 'onBlur' | 'onSubmit';
+  mode?: "onChange" | "onBlur" | "onSubmit";
+  reValidateMode?: "onChange" | "onBlur" | "onSubmit";
 }
 
-// Form field wrapper props
+/** Props for the FormField wrapper component */
 export interface FormFieldProps {
   name: string;
   label?: string;
@@ -203,13 +236,13 @@ export interface FormFieldProps {
   className?: string;
 }
 
-// Form item props for layout
+/** Props for the FormItem layout component */
 export interface FormItemProps {
   className?: string;
   children: ReactNode;
 }
 
-// Form label props
+/** Props for the FormLabel component */
 export interface FormLabelProps {
   htmlFor?: string;
   required?: boolean;
@@ -217,9 +250,9 @@ export interface FormLabelProps {
   children: ReactNode;
 }
 
-// Form message props (for errors, descriptions)
+/** Props for the FormMessage component (errors, descriptions, success messages) */
 export interface FormMessageProps {
   className?: string;
   children: ReactNode;
-  type?: 'error' | 'description' | 'success';
+  type?: "error" | "description" | "success";
 }

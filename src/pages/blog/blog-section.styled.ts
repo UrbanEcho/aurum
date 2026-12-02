@@ -48,7 +48,7 @@ export const BlogCategorySelect = styled.select<{
   border: 1px solid ${({ $border }) => $border};
   background-color: ${({ $bg }) => $bg};
   color: ${({ $fg }) => $fg};
-  ${({ theme }) => theme.typography.paragraph["14/400"]};
+  font-size: 14px;
   cursor: pointer;
 
   &:focus-visible {

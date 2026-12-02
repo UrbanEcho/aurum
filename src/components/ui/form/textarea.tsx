@@ -1,19 +1,20 @@
-import { forwardRef } from 'react';
-import { useColor } from '@/providers/theme-provider';
-import { TextareaContainer, StyledTextarea } from './input-styles';
-import type { TextareaProps } from './types';
+import { forwardRef } from "react";
+
+import type { TextareaProps } from "./types";
+import { useColor } from "@/providers/theme-hooks";
+import { TextareaContainer, StyledTextarea } from "./input-styles";
 
 // Hook to get textarea colors based on theme
 const useTextareaColors = () => ({
-  borderColor: useColor('border.border-secondary'),
-  focusBorderColor: useColor('border.border-focus'),
-  errorBorderColor: useColor('border.border-negative'),
-  successBorderColor: useColor('border.border-positive'),
-  bgColor: useColor('surface.surface-l0'),
-  disabledBgColor: useColor('background.background-disabled'),
-  textColor: useColor('content.content-primary'),
-  disabledTextColor: useColor('content.content-disabled'),
-  placeholderColor: useColor('content.content-tertiary'),
+  borderColor: useColor("border.border-secondary"),
+  focusBorderColor: useColor("border.border-focus"),
+  errorBorderColor: useColor("border.border-negative"),
+  successBorderColor: useColor("border.border-positive"),
+  bgColor: useColor("surface.surface-l0"),
+  disabledBgColor: useColor("background.background-disabled"),
+  textColor: useColor("content.content-primary"),
+  disabledTextColor: useColor("content.content-disabled"),
+  placeholderColor: useColor("content.content-tertiary"),
 });
 
 export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
@@ -22,9 +23,9 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
       disabled = false,
       error = false,
       success = false,
-      resize = 'vertical',
+      resize = "vertical",
       rows = 4,
-      size = 'medium',
+      size = "medium",
       className,
       placeholder,
       value,
@@ -38,15 +39,15 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
       maxLength,
       minLength,
       cols,
-      'data-testid': dataTestId,
+      "data-testid": dataTestId,
       ...props
     },
-    ref
+    ref,
   ) => {
     const colors = useTextareaColors();
     const hasError = Boolean(error);
-    const hasSuccess = Boolean(success);
-    const resolvedSize = size ?? 'medium';
+    const hasSuccess = success;
+    const resolvedSize = size;
 
     return (
       <TextareaContainer
@@ -92,9 +93,9 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
         />
       </TextareaContainer>
     );
-  }
+  },
 );
 
-Textarea.displayName = 'Textarea';
+Textarea.displayName = "Textarea";
 
 export default Textarea;

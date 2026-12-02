@@ -1,4 +1,4 @@
-import { useColor } from "@/providers/theme-provider";
+import { useColor } from "@/providers/theme-hooks";
 
 export function ZurichIcon() {
   const color = useColor("content.content-primary");

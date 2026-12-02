@@ -4,7 +4,7 @@ import {
   PrivacyPolicyMainPage,
   PrivacySection,
 } from "./privacy-policy.styled";
-import { useColor } from "@/providers/theme-provider";
+import { useColor } from "@/providers/theme-hooks";
 
 export default function PrivacyPolicyPage() {
   const lastUpdated = "09/08/2025";
@@ -54,8 +54,7 @@ export default function PrivacyPolicyPage() {
                 </li>
                 <li>
                   Content and Inquiries: Information you submit when contacting
-                  support, booking a demo, or posting on our community
-                  forums.{" "}
+                  support or posting on our community forums.{" "}
                 </li>
                 <li>
                   {" "}

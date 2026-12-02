@@ -1,4 +1,4 @@
-import { useColor } from "@/providers/theme-provider";
+import { useColor } from "@/providers/theme-hooks";
 
 import { motion } from "framer-motion";
 import {

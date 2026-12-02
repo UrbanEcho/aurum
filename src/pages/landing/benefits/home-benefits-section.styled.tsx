@@ -2,7 +2,7 @@
  * @fileoverview styled components for HomeBenefitsSection
  */
 
-import Button from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import styled from "styled-components";
 export const HomeBaseContainer = styled.div<{ $bg: string }>`
   background-color: ${(props) => props.$bg};
@@ -16,7 +16,8 @@ export const HomeBenefitsSectionMainContainer = styled.div`
   gap: ${({ theme }) => theme.spacing[40]};
   margin: 0 auto;
   padding: ${({ theme }) => `0 ${theme.spacing[64]} `};
-  @media (max-width: ${({ theme }) => theme.layout.container.tablet.maxWidth}) {
+
+  @media (width <= 768px) {
     padding: ${({ theme }) => `${theme.spacing[40]} ${theme.spacing[16]}`};
   }
 `;
@@ -34,7 +35,7 @@ export const HomeBenefitsSectionContainerHeading = styled.div`
   text-align: center;
   align-items: center;
 
-  @media (max-width: ${({ theme }) => theme.layout.container.tablet.maxWidth}) {
+  @media (width <= 768px) {
     padding: ${({ theme }) => `${theme.spacing[40]} ${theme.spacing[16]}`};
     max-width: 100%;
   }
@@ -42,7 +43,7 @@ export const HomeBenefitsSectionContainerHeading = styled.div`
 
 export const HomeBenefitsSectionContainerH2 = styled.h2`
   ${({ theme }) => theme.typography.heading["40/medium"]}
-  @media (max-width: ${({ theme }) => theme.layout.container.tablet.maxWidth}) {
+  @media (width <= 768px) {
     ${({ theme }) => theme.typography.heading["24/medium"]}
   }
 `;
@@ -50,7 +51,8 @@ export const HomeBenefitsSectionContainerH2 = styled.h2`
 export const HomeBenefitsSectionContainerCallToAction = styled(Button)`
   padding: ${({ theme }) => `${theme.spacing[14]} ${theme.spacing[16]}`};
   width: 156px;
-  @media (max-width: ${({ theme }) => theme.layout.container.tablet.maxWidth}) {
+
+  @media (width <= 768px) {
     width: 100%;
   }
 `;
@@ -67,12 +69,15 @@ export const BenefitCardsMainContainer = styled.div`
 export const BenefitCardContainer = styled.div`
   display: flex;
   gap: ${({ theme }) => theme.spacing[64]};
+
   &:nth-child(odd) {
     flex-direction: row-reverse;
   }
-  @media (max-width: ${({ theme }) => theme.layout.container.tablet.maxWidth}) {
+
+  @media (width <= 768px) {
     flex-direction: column;
     gap: ${({ theme }) => theme.spacing[40]};
+
     &:nth-child(odd) {
       flex-direction: column;
     }
@@ -85,7 +90,8 @@ export const BenefitCardTextSection = styled.div`
   justify-content: center;
   padding: ${({ theme }) => `${theme.spacing[40]} 0`};
   gap: ${({ theme }) => theme.spacing[16]};
-  @media (max-width: ${({ theme }) => theme.layout.container.tablet.maxWidth}) {
+
+  @media (width <= 768px) {
     text-align: center;
   }
 `;

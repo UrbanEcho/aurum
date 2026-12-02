@@ -1,7 +1,6 @@
-import { useNavigate } from "react-router-dom";
-
-import { worldMapImg } from "@/assets";
-import { useColor } from "@/providers/theme-provider";
+import { localeMapImg } from "@/assets/index";
+import { useColor } from "@/providers/theme-hooks";
+import { openPlatform, platformRequestAccessUrl } from "@/utils/platform";
 import {
   MapCtaContentWrapper,
   MapCtaMainContainer,
@@ -12,14 +11,13 @@ import {
 
 export default function MapCta() {
   const background = useColor("background.background-brand-surface");
-  const navigate = useNavigate();
-  const handleBookDemo = () => {
-    navigate("/schedule-demo");
+  const handleRequestAccess = () => {
+    openPlatform(platformRequestAccessUrl);
   };
 
   return (
     <MapCtaMainContainer $bg={background}>
-      <MapCtaContentWrapper $imgPath={worldMapImg}>
+      <MapCtaContentWrapper $imgPath={localeMapImg}>
         <MapCtaWrapper>
           <MapCtaHeading $color={useColor("content.content-primary-inverse")}>
             Your City Evolves, Your Insights Should Too
@@ -28,9 +26,9 @@ export default function MapCta() {
             $ctaBg={useColor("surface.surface-l0")}
             $textColor={useColor("content.content-brand")}
             $hoverBg={useColor("content.content-brand-hover")}
-            onClick={handleBookDemo}
+            onClick={handleRequestAccess}
           >
-            Book a Demo
+            Request Access
           </MapCtaButton>
         </MapCtaWrapper>
       </MapCtaContentWrapper>

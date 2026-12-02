@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 
-import Button from "@/components/ui/button";
-import { useColor } from "@/providers/theme-provider";
+import { Button } from "@/components/ui/button";
+import { useColor } from "@/providers/theme-hooks";
 import { BlogHeaderWithSearch } from "./blog-section";
 import {
   BLOG_CATEGORY_QUERY_PARAM,
@@ -21,7 +21,7 @@ import {
 } from "./blog-section.styled";
 
 type BlogKeys = "left" | "center" | "right";
-type BlogPostType = {
+interface BlogPostType {
   slug: string;
   title: string;
   tag: string;
@@ -29,7 +29,7 @@ type BlogPostType = {
   date: string;
   thumbnail: string;
   height: string;
-};
+}
 
 type BlogsType = Record<BlogKeys, BlogPostType[]>;
 
@@ -161,7 +161,9 @@ export default function BlogPage() {
             <BlogCategorySelect
               aria-label="Filter posts by category"
               value={selectedCategorySlug}
-              onChange={(event) => setCategoryInUrl(event.target.value)}
+              onChange={(event) => {
+                setCategoryInUrl(event.target.value);
+              }}
               $border={colors.selectBorder}
               $bg={colors.selectBg}
               $fg={colors.selectFg}
@@ -191,7 +193,7 @@ export default function BlogPage() {
               <BlogsContainer key={key}>
                 {blogs[key as BlogKeys].map((blog, index) => (
                   <BlogItemContainer
-                    key={`${blog.slug}-${index}`}
+                    key={`${blog.slug}-${String(index)}`}
                     to={`/blog/${blog.slug}`}
                     $borderColor={colors.cardBorder}
                     $tagBgColor={colors.tagBackground}

@@ -16,9 +16,9 @@ export const FooterContent = styled.div`
   margin: 0 auto;
   width: 100%;
 
-  @media (max-width: ${({ theme }) => theme.layout.container.tablet.maxWidth}) {
+  @media (width <= 768px) {
     padding: ${({ theme }) =>
-    `${theme.spacing[32]} ${theme.spacing["16"]} 0 ${theme.spacing["16"]}`};
+      `${theme.spacing[32]} ${theme.spacing["16"]} 0 ${theme.spacing["16"]}`};
   }
 `;
 
@@ -31,55 +31,61 @@ export const FooterContentTop = styled.div<{
   padding-top: ${({ theme }) => `${theme.spacing["160"]} `};
   color: ${(props) => props.$textColor};
 
-  @media (max-width: ${({ theme }) => theme.layout.container.tablet.maxWidth}) {
+  @media (width <= 768px) {
     flex-direction: column;
     align-items: center;
     gap: ${({ theme }) => theme.spacing["64"]};
     padding: ${({ theme }) =>
-    `${theme.spacing["64"]} ${theme.spacing["16"]} ${theme.spacing["80"]} ${theme.spacing["16"]}`};
+      `${theme.spacing["64"]} ${theme.spacing["16"]} ${theme.spacing["80"]} ${theme.spacing["16"]}`};
   }
+
   & > .logo-section {
     width: 320px;
     display: flex;
     flex-direction: column;
     gap: ${({ theme }) => theme.spacing[24]};
-    @media (max-width: ${({ theme }) =>
-    theme.layout.container.tablet.maxWidth}) {
+
+    @media (width <= 768px) {
       width: 100%;
     }
+
     & > img {
       width: 160px;
       height: auto;
     }
+
     & > p {
       ${({ theme }) => theme.typography.paragraph["16/400"]}
     }
   }
+
   & > .quick-links {
     width: 632px;
     display: flex;
     justify-content: space-between;
-    @media (max-width: ${({ theme }) =>
-    theme.layout.container.tablet.maxWidth}) {
+
+    @media (width <= 768px) {
       width: 100%;
       flex-wrap: wrap;
     }
+
     & > div {
       display: flex;
       flex-direction: column;
       gap: ${({ theme }) => theme.spacing[32]};
 
-      @media (max-width: ${({ theme }) =>
-    theme.layout.container.tablet.maxWidth}) {
+      @media (width <= 768px) {
         width: 50%;
         margin-bottom: ${({ theme }) => theme.spacing[32]};
       }
     }
+
     & > div > h4 {
       ${({ theme }) => theme.typography.heading["14/medium"]}
       color: ${(props) => props.$headerColor};
       text-transform: uppercase;
     }
+
     & ul {
       list-style: none;
       display: flex;
@@ -88,9 +94,11 @@ export const FooterContentTop = styled.div<{
       padding: 0;
       margin: 0;
     }
+
     & ul > li {
       ${({ theme }) => theme.typography.paragraph["16/400"]}
       cursor: pointer;
+
       &:hover {
         text-decoration: underline;
       }
@@ -98,6 +106,7 @@ export const FooterContentTop = styled.div<{
       & a {
         color: ${(props) => props.$textColor};
         text-decoration: none;
+
         &:hover {
           text-decoration: underline;
         }
@@ -113,12 +122,13 @@ export const FooterContentBottomLegal = styled.div`
   ${({ theme }) => theme.typography.paragraph["14/400"]}
 `;
 
-export const FooterMapBottom = styled.div<{ bgImgPath: string }>`
+export const FooterMapBottom = styled.div<{ $bgImgPath: string }>`
   height: 21.5rem; /** 344px */
   width: 100%;
-  background-image: url(${({ bgImgPath }) => bgImgPath});
+  background-image: url(${({ $bgImgPath }) => $bgImgPath});
   background-repeat: repeat-x;
   background-position: center bottom;
   background-size: auto 100%;
+
   /* background-position: 0 center; */
 `;

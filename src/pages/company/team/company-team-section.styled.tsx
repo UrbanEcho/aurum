@@ -8,18 +8,19 @@ export const CompanyTeamSectionWrapper = styled.section<{ bgColor: string }>`
   padding: ${({ theme }) => `${theme.spacing["40"]} `};
   overflow: hidden;
   position: relative;
+
   & .mask {
     position: absolute;
     width: 100%;
     height: 100%;
-    top: 0;
-    left: 0;
-    bottom: 0;
-    right: 0;
+    inset: 0;
+
     /* background-image: linear-gradient(to bottom,#D9D9D9,#73737333 ); */
+
     /* background-color: red; */
     z-index: 2;
-    @media (min-width: ${({ theme }) => theme.layout.container.tablet.maxWidth}) {
+
+    @media (width >= 768px) {
       display: none;
     }
   }
@@ -39,18 +40,18 @@ export const CompanyTeamContent = styled.div<{
   aspect-ratio: 1;
   z-index: 1;
 
-  @media (max-width: ${({ theme }) => theme.layout.container.tablet.maxWidth}) {
+  @media (width <= 768px) {
     height: 360px;
     width: 360px;
   }
 
-  filter: drop-shadow(-10.91px 11.82px 36.36px rgba(1, 57, 54, 0.17) )
-    drop-shadow(-43.64px 49.09px 65.45px rgba(1, 57, 54, 0.15))
-    drop-shadow(-99.09px 110px 89.09px rgba(1, 57, 54, 0.09))
-    drop-shadow(-175.45px 196.36px 105.45px rgba(1, 57, 54, 0.03))
-    drop-shadow(-274.55px 306.36px 115.45px rgba(1, 57, 54, 0))  ;
+  filter: drop-shadow(-10.91px 11.82px 36.36px rgb(1 57 54 / 17%))
+    drop-shadow(-43.64px 49.09px 65.45px rgb(1 57 54 / 15%))
+    drop-shadow(-99.09px 110px 89.09px rgb(1 57 54 / 9%))
+    drop-shadow(-175.45px 196.36px 105.45px rgb(1 57 54 / 3%))
+    drop-shadow(-274.55px 306.36px 115.45px rgb(1 57 54 / 0%));
 
-  @media (max-width: ${({ theme }) => theme.layout.container.tablet.maxWidth}) {
+  @media (width <= 768px) {
     /* background-image: linear-gradient(
       to-bottom,
       rgba(255, 255, 255, 0.6),
@@ -63,37 +64,40 @@ export const CompanyTeamContent = styled.div<{
     flex-direction: column;
     gap: ${({ theme }) => theme.spacing["16"]};
     max-width: 26.5rem; /** 424px */
-    z-index:100;
-    @media (max-width: ${({ theme }) => theme.layout.container.tablet.maxWidth}) {
+    z-index: 100;
+
+    @media (width <= 768px) {
       max-width: 13rem; /** 208px */
     }
+
     h2 {
       ${({ theme }) => theme.typography.heading["40/medium"]}
-      @media (max-width: ${({ theme }) =>theme.layout.container.tablet.maxWidth}) {
+      @media (width <= 768px) {
         z-index: 20;
         ${({ theme }) => theme.typography.heading["20/medium"]}
       }
     }
+
     & p {
       ${({ theme }) => theme.typography.paragraph["16/400"]}
       color: ${({ paragraphColor }) => paragraphColor};
-      @media (max-width: ${({ theme }) =>theme.layout.container.tablet.maxWidth}) {
+
+      @media (width <= 768px) {
         ${({ theme }) => theme.typography.paragraph["14/400"]}
       }
     }
   }
-  
 `;
 
 export const BaseSvgContainer = styled.svg`
-opacity: 0.2;
+  opacity: 0.2;
   width: 800px;
   height: 800px;
   display: block;
   z-index: 1;
   position: absolute;
 
-  @media (max-width: ${({ theme }) => theme.layout.container.tablet.maxWidth}) {
+  @media (width <= 768px) {
     width: 360px;
     height: 360px;
   }

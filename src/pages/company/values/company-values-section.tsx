@@ -1,30 +1,29 @@
-import type { ComponentType } from "react";
-import type { CSSProperties } from "styled-components";
+import type { ComponentType, CSSProperties } from "react";
 
-import { useColor } from "@/providers/theme-provider";
+import { useColor } from "@/providers/theme-hooks";
 import {
   ArrowClockwiseIcon,
   HeartIcon,
   LightbulbFilamentIcon,
   ShieldCheckIcon,
   UsersThreeIcon,
-} from "@phosphor-icons/react";
+} from "@/components/icons/index";
 import {
   CompanyValuesContent,
   MainCompanyValuesContainer,
 } from "./company-values-section.styled";
 
 type Icon = ComponentType<{
-  color?: string;
+  size?: number;
   className?: string;
   style?: CSSProperties;
 }>;
 
-type ValueCardProps = {
+interface ValueCardProps {
   title: string;
   description: string;
   Icon: Icon;
-};
+}
 
 const values: Record<"top" | "bottom", ValueCardProps[]> = {
   top: [

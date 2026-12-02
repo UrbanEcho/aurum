@@ -17,21 +17,23 @@ export const ResourcesContainer = styled.div<{
 }>`
   max-width: ${({ theme: { layout } }) => layout.container.desktop.maxWidth};
   margin: 0 auto;
-  padding: ${({ theme }) => `${theme.spacing["80"]}`};
+  padding: ${({ theme }) => theme.spacing["80"]};
   display: flex;
   flex-direction: column;
   gap: ${({ theme }) => theme.spacing[64]};
-  @media (max-width: ${({ theme }) => theme.layout.container.tablet.maxWidth}) {
+
+  @media (width <= 768px) {
     padding: ${({ theme }) =>
       `${theme.spacing[40]} ${theme.spacing[16]} ${theme.spacing[40]} ${theme.spacing[16]}`};
     gap: ${({ theme }) => theme.spacing[40]};
   }
+
   & > h2 {
     max-width: 74rem; /** 1184px */
     ${({ theme }) => theme.typography.heading["40/medium"]}
     text-align: center;
-    @media (max-width: ${({ theme }) =>
-        theme.layout.container.tablet.maxWidth}) {
+
+    @media (width <= 768px) {
       ${({ theme }) => theme.typography.heading["32/medium"]}
     }
   }
@@ -44,11 +46,12 @@ export const ResourcesContainer = styled.div<{
     & .cards-container {
       display: flex;
       gap: ${({ theme }) => theme.spacing[24]};
-      @media (max-width: ${({ theme: { layout } }) =>
-          layout.container.tablet.maxWidth}) {
+
+      @media (width <= 768px) {
         flex-direction: column;
         gap: ${({ theme }) => theme.spacing[40]};
       }
+
       & .resource-card {
         display: flex;
         flex-direction: column;
@@ -64,28 +67,33 @@ export const ResourcesContainer = styled.div<{
           ${({ theme }) => theme.typography.paragraph["12/400"]}
           padding: ${({ theme }) => theme.spacing["04"]};
         }
+
         & img {
           height: 20.5rem; /** 328px */
           width: 100%;
           object-fit: cover;
-          @media (max-width: ${({ theme }) =>
-              theme.layout.container.tablet.maxWidth}) {
+
+          @media (width <= 768px) {
             height: 328px;
           }
         }
+
         & h3 {
           ${({ theme }) => theme.typography.heading["20/medium"]}
         }
+
         & .resource-subtitle {
           margin: 0;
           color: ${({ $subtitleColor }) => $subtitleColor};
           ${({ theme }) => theme.typography.paragraph["14/400"]}
         }
+
         & .resource-date {
           margin: 0;
           color: ${({ $dateColor }) => $dateColor};
           ${({ theme }) => theme.typography.paragraph["12/400"]}
         }
+
         & .resource-resource-card-content {
           display: flex;
           flex-direction: column;
@@ -94,6 +102,7 @@ export const ResourcesContainer = styled.div<{
           gap: ${({ theme }) => theme.spacing["08"]};
           background-color: ${({ $cardContentBg }) => $cardContentBg};
         }
+
         & .resource-card-actions {
           display: flex;
           flex-direction: column;
@@ -110,11 +119,13 @@ export const ResourcesContainer = styled.div<{
       justify-content: center;
       align-items: center;
       padding-top: ${({ theme }) => theme.spacing[40]};
+
       & h2 {
         max-width: 552px;
         ${({ theme }) => theme.typography.heading["24/medium"]};
         text-align: center;
       }
+
       & .content-wrapper {
         width: 100%;
         max-width: 552px;
@@ -123,6 +134,7 @@ export const ResourcesContainer = styled.div<{
         flex-direction: column;
         gap: ${({ theme }) => theme.spacing[24]};
         align-items: center;
+
         & a {
           text-decoration: none;
           display: inline-flex;
@@ -132,5 +144,7 @@ export const ResourcesContainer = styled.div<{
   }
 `;
 
-export const ResourceCardsContainer = styled.div``;
+export const ResourceCardsContainer = styled.div`
+  display: block;
+`;
 // export const ResourceCardB

@@ -1,27 +1,28 @@
-import { forwardRef } from 'react';
-import { useColor } from '@/providers/theme-provider';
-import { InputContainer, StyledInput, InputIcon } from './input-styles';
-import type { InputProps } from './types';
+import { forwardRef } from "react";
+import { useColor } from "@/providers/theme-hooks";
+
+import type { InputProps } from "./types";
+import { InputContainer, StyledInput, InputIcon } from "./input-styles";
 
 // Hook to get input colors based on theme
 const useInputColors = () => ({
-  borderColor: useColor('border.border-secondary'),
-  focusBorderColor: useColor('border.border-focus'),
-  errorBorderColor: useColor('border.border-negative'),
-  successBorderColor: useColor('border.border-positive'),
-  bgColor: useColor('surface.surface-l0'),
-  disabledBgColor: useColor('background.background-disabled'),
-  textColor: useColor('content.content-primary'),
-  disabledTextColor: useColor('content.content-disabled'),
-  placeholderColor: useColor('content.content-tertiary'),
-  iconColor: useColor('content.content-tertiary'),
+  borderColor: useColor("border.border-secondary"),
+  focusBorderColor: useColor("border.border-focus"),
+  errorBorderColor: useColor("border.border-negative"),
+  successBorderColor: useColor("border.border-positive"),
+  bgColor: useColor("surface.surface-l0"),
+  disabledBgColor: useColor("background.background-disabled"),
+  textColor: useColor("content.content-primary"),
+  disabledTextColor: useColor("content.content-disabled"),
+  placeholderColor: useColor("content.content-tertiary"),
+  iconColor: useColor("content.content-tertiary"),
 });
 
 export const Input = forwardRef<HTMLInputElement, InputProps>(
   (
     {
-      type = 'text',
-      size = 'medium',
+      type = "text",
+      size = "medium",
       disabled = false,
       error = false,
       success = false,
@@ -44,14 +45,14 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
       autoComplete,
       autoFocus,
       readOnly,
-      'data-testid': dataTestId,
+      "data-testid": dataTestId,
       ...props
     },
-    ref
+    ref,
   ) => {
     const colors = useInputColors();
     const hasError = Boolean(error);
-    const hasSuccess = Boolean(success);
+    const hasSuccess = success;
     const hasLeftIcon = Boolean(leftIcon);
     const hasRightIcon = Boolean(rightIcon);
 
@@ -83,7 +84,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             {leftIcon}
           </InputIcon>
         )}
-        
+
         <StyledInput
           ref={ref}
           type={type}
@@ -124,9 +125,9 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
         )}
       </InputContainer>
     );
-  }
+  },
 );
 
-Input.displayName = 'Input';
+Input.displayName = "Input";
 
 export default Input;

@@ -2,7 +2,7 @@ import {
   CompanyTeamSectionWrapper,
   CompanyTeamContent,
 } from "./company-team-section.styled";
-import { useColor } from "@/providers/theme-provider";
+import { useColor } from "@/providers/theme-hooks";
 import CompanyTeamSVG from "./company-team-svg";
 
 export default function CompanyTeamSection() {

@@ -1,91 +1,136 @@
-import React, { useCallback, useContext, useEffect, useMemo } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+  type Dispatch,
+  type ReactNode,
+  type SetStateAction,
+} from "react";
 import { ThemeProvider as ScThemeProvider } from "styled-components";
-import AppTheme, {
+
+import { GlobalStyles } from "@/styles/global-styles";
+import { ThemeContext, type ThemePreference } from "@/providers/theme-context";
+import {
+  createAppTheme,
   createColorGetter,
   getColorCategory,
   getAllSemanticColors,
   LightTheme,
   DarkTheme,
   type ThemeMode,
-  type AllSemanticColorPaths,
-} from "../lib/theme";
-import { GlobalStyles } from "@/lib/global-styles";
+} from "@/styles/theme";
 
-type ThemeContextValue = {
-  theme: ThemeMode;
-  toggleTheme: () => void;
-  setTheme: (theme: ThemeMode) => void;
-  getColor: (colorPath: AllSemanticColorPaths) => string;
-  getColorCategory: (
-    category:
-      | "content"
-      | "background"
-      | "border"
-      | "surface"
-      | "overlay"
-      | "logo"
-  ) => Record<string, string>;
-  colors: Record<string, string>;
-  themeObject: typeof LightTheme | typeof DarkTheme;
-};
+type Theme = ThemeMode;
 
-const ThemeContext = React.createContext<ThemeContextValue | undefined>(undefined);
+const STORAGE_KEY = "theme";
 
-const STORAGE_KEY = "__ub_theme";
-
-// Simplified theme initialization
-function initializeTheme(): ThemeMode {
-  // Server-side: default to light
-  if (typeof window === "undefined") return "light";
-  
+// ---- Utils (SSR-safe) ----
+function getStoredTheme(): Theme | null {
   try {
-    // Check localStorage first
-    const stored = localStorage.getItem(STORAGE_KEY);
-    if (stored === "light" || stored === "dark") {
-      return stored;
-    }
+    if (typeof window === "undefined") return null;
+    const v = localStorage.getItem(STORAGE_KEY);
+    return v === "light" || v === "dark" ? v : null;
   } catch {
-    // Fall through to system preference
+    return null;
   }
-  
-  // Fall back to system preference
-  return window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 
-function applyTheme(theme: ThemeMode) {
-  document.documentElement.classList.toggle("dark", theme === "dark");
-  document.documentElement.style.colorScheme = theme;
+function getSystemPrefersDark(): boolean {
+  return window.matchMedia("(prefers-color-scheme: dark)").matches;
+}
+
+function applyTheme(resolved: Theme) {
+  const root = document.documentElement;
+  root.classList.toggle("dark", resolved === "dark");
+  root.style.colorScheme = resolved; // native controls
 }
 
 export default function ThemeProvider({
   children,
 }: {
-  children: React.ReactNode;
+  children: ReactNode;
 }) {
-  const [theme, setThemeState] = React.useState<ThemeMode>(initializeTheme);
+  // If a stored theme exists, we’ll start locked to it. Otherwise we follow system.
+  const stored = getStoredTheme();
+  const [theme, setThemeState] = useState<Theme>(
+    stored ?? (getSystemPrefersDark() ? "dark" : "light"),
+  );
+  const [followSystem, setFollowSystem] = useState<boolean>(!stored);
 
-  const setTheme = useCallback((newTheme: ThemeMode) => {
-    setThemeState(newTheme);
-    localStorage.setItem(STORAGE_KEY, newTheme);
+  const setTheme = useCallback<Dispatch<SetStateAction<Theme>>>((next) => {
+    setFollowSystem(false);
+    setThemeState(next);
   }, []);
 
-  const toggleTheme = useCallback(() => {
-    setTheme(theme === "light" ? "dark" : "light");
-  }, [theme, setTheme]);
+  // "system" forgets the stored choice and follows the OS again.
+  const setPreference = useCallback(
+    (preference: ThemePreference) => {
+      if (preference !== "system") {
+        setTheme(preference);
+        return;
+      }
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch {
+        // noop
+      }
+      setFollowSystem(true);
+    },
+    [setTheme],
+  );
 
-  // Apply theme to DOM and handle cross-tab sync
+  // User action locks the theme (stop following system)
+  const toggleTheme = useCallback(() => {
+    setTheme((t) => (t === "light" ? "dark" : "light"));
+  }, [setTheme]);
+
+  // Persist only explicit choices (lock state)
+  useEffect(() => {
+    try {
+      if (!followSystem) localStorage.setItem(STORAGE_KEY, theme);
+    } catch {
+      // noop
+    }
+  }, [theme, followSystem]);
+
+  // Reflect theme into DOM
   useEffect(() => {
     applyTheme(theme);
-    
-    const handleStorage = (e: StorageEvent) => {
-      if (e.key === STORAGE_KEY && e.newValue && (e.newValue === "light" || e.newValue === "dark")) {
-        setThemeState(e.newValue);
+  }, [theme]);
+
+  // Follow system changes only while followSystem = true
+  useEffect(() => {
+    const mql = window.matchMedia("(prefers-color-scheme: dark)");
+    const handler = (e: MediaQueryListEvent) => {
+      if (followSystem) setThemeState(e.matches ? "dark" : "light");
+    };
+    // ensure in-sync at mount
+    if (followSystem) setThemeState(mql.matches ? "dark" : "light");
+    mql.addEventListener("change", handler);
+    return () => {
+      mql.removeEventListener("change", handler);
+    };
+  }, [followSystem]);
+
+  // Cross-tab sync: if another tab sets a theme, lock here too
+  useEffect(() => {
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === STORAGE_KEY) {
+        const v = e.newValue;
+        if (v === "light" || v === "dark") {
+          setFollowSystem(false);
+          setThemeState(v);
+        } else if (v === null) {
+          setFollowSystem(true);
+        }
       }
     };
-
-    window.addEventListener("storage", handleStorage);
-    return () => window.removeEventListener("storage", handleStorage);
-  }, [theme]);
+    window.addEventListener("storage", onStorage);
+    return () => {
+      window.removeEventListener("storage", onStorage);
+    };
+  }, []);
 
   const value = useMemo(() => {
     const getColor = createColorGetter(theme);
@@ -94,6 +139,8 @@ export default function ThemeProvider({
 
     return {
       theme,
+      preference: followSystem ? ("system" as const) : theme,
+      setPreference,
       toggleTheme,
       setTheme,
       getColor,
@@ -102,33 +149,15 @@ export default function ThemeProvider({
       colors,
       themeObject,
     };
-  }, [theme, toggleTheme, setTheme]);
+  }, [followSystem, setPreference, setTheme, theme, toggleTheme]);
+  const styledTheme = useMemo(() => createAppTheme(theme), [theme]);
 
   return (
     <ThemeContext.Provider value={value}>
-      <ScThemeProvider theme={AppTheme}>
+      <ScThemeProvider theme={styledTheme}>
         <GlobalStyles />
         {children}
       </ScThemeProvider>
     </ThemeContext.Provider>
   );
-}
-
-// eslint-disable-next-line react-refresh/only-export-components
-export function useTheme() {
-  const ctx = useContext(ThemeContext);
-  if (!ctx) throw new Error("useTheme must be used within a ThemeProvider");
-  return ctx;
-}
-
-// eslint-disable-next-line react-refresh/only-export-components
-export function useColors() {
-  const { getColor, colors, getColorCategory } = useTheme();
-  return { getColor, colors, getColorCategory };
-}
-
-// eslint-disable-next-line react-refresh/only-export-components
-export function useColor(colorPath: AllSemanticColorPaths) {
-  const { getColor } = useTheme();
-  return getColor(colorPath);
 }

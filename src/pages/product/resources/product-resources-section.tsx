@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 
-import Button, { LinkButton } from "@/components/ui/button";
-import { useColor } from "@/providers/theme-provider";
+import { Button, LinkButton } from "@/components/ui/button";
+import { useColor } from "@/providers/theme-hooks";
 import {
   BLOG_CATEGORY_QUERY_PARAM,
   getBlogPostsByCategorySlug,
@@ -14,17 +14,18 @@ import {
 } from "./product-resources-section.styled";
 
 const pickThreeAtRandom = <T,>(items: readonly T[]): T[] => {
-  if (items.length <= 3) {
-    return [...items];
+  const selected: T[] = [];
+  let seen = 0;
+  for (const item of items) {
+    seen += 1;
+    if (selected.length < 3) {
+      selected.push(item);
+      continue;
+    }
+    const replacement = Math.floor(Math.random() * seen);
+    if (replacement < selected.length) selected[replacement] = item;
   }
-  const copy = [...items];
-  for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    const tmp = copy[i]!;
-    copy[i] = copy[j]!;
-    copy[j] = tmp;
-  }
-  return copy.slice(0, 3);
+  return selected;
 };
 
 const toIsoDateTime = (display: string): string | undefined => {

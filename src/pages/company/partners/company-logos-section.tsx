@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 
-import { useColor } from "@/providers/theme-provider";
+import { useColor } from "@/providers/theme-hooks";
 import { SecoIcon } from "@/components/icons/seco/seco-icon";
 import { ZurichIcon } from "@/components/icons/zurich/zurich-icon";
 import {

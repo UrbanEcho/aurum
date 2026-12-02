@@ -1,7 +1,6 @@
-import { useNavigate } from "react-router-dom";
-
-import { useColor } from "@/providers/theme-provider";
-import { benefitsImg1, benefitsImg2, benefitsImg3 } from "@/assets";
+import { useColor } from "@/providers/theme-hooks";
+import { openPlatform, platformRequestAccessUrl } from "@/utils/platform";
+import { benefitsImg1, benefitsImg2, benefitsImg3 } from "@/assets/index";
 import {
   HomeBenefitsSectionMainContainer,
   BenefitCardContainer,
@@ -18,9 +17,8 @@ import {
 } from "./home-benefits-section.styled";
 
 export default function HomeBenefitsSection() {
-  const navigate = useNavigate();
-  const handleBookDemo = () => {
-    navigate("/schedule-demo");
+  const handleAccessPlatform = () => {
+    openPlatform(platformRequestAccessUrl);
   };
   return (
     <HomeBaseContainer $bg={useColor("background.background-brand-subtle")}>
@@ -33,9 +31,9 @@ export default function HomeBenefitsSection() {
           </HomeBenefitsSectionContainerH2>
           <HomeBenefitsSectionContainerCallToAction
             variant="primary"
-            onClick={handleBookDemo}
+            onClick={handleAccessPlatform}
           >
-            Book a Demo
+            Request Access
           </HomeBenefitsSectionContainerCallToAction>
         </HomeBenefitsSectionContainerHeading>
         {/* Benefits Cards section */}

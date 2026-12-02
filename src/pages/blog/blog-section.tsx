@@ -1,7 +1,7 @@
 import { type ReactNode, useState, useRef } from "react";
 
-import { useColor } from "@/providers/theme-provider";
-import { SearchIcon } from "@/components/icons";
+import { useColor } from "@/providers/theme-hooks";
+import { SearchIcon } from "@/components/icons/search/search-icon";
 import {
   BlogHeader,
   BlogHeaderToolbar,
@@ -10,11 +10,11 @@ import {
   SearchInput,
 } from "./blog-section.styled";
 
-type BlogHeaderWithSearchProps = {
+interface BlogHeaderWithSearchProps {
   readonly filterSlot?: ReactNode;
   readonly searchQuery: string;
   readonly onSearchQueryChange: (value: string) => void;
-};
+}
 
 export function BlogHeaderWithSearch({
   filterSlot,
@@ -74,7 +74,9 @@ export function BlogHeaderWithSearch({
               onSearchQueryChange(event.target.value);
               setSearchActive(true);
             }}
-            onFocus={() => setSearchActive(true)}
+            onFocus={() => {
+              setSearchActive(true);
+            }}
             onBlur={handleBlurSearch}
             $isActive={isSearchActive}
             $hasQuery={!!normalizedQuery}

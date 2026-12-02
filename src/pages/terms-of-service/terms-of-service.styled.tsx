@@ -1,8 +1,12 @@
 import styled from "styled-components";
 
-export const TermsOfServiceMainPage = styled.main<{ $bgColor: string ,$hrBorderColor: string }>`
+export const TermsOfServiceMainPage = styled.main<{
+  $bgColor: string;
+  $hrBorderColor: string;
+}>`
   background-color: ${(props) => props.$bgColor};
-  hr{
+
+  hr {
     border: none;
     border-top: 1px solid ${(props) => props.$hrBorderColor};
   }
@@ -14,26 +18,32 @@ export const TermsOfServiceContainer = styled.div`
   flex-direction: column;
   gap: ${(props) => props.theme.spacing["64"]};
   padding: ${(props) => props.theme.spacing["32"]};
+
   header {
     text-align: center;
     display: flex;
     flex-direction: column;
     gap: ${(props) => props.theme.spacing["16"]};
-    h1{
+
+    h1 {
       ${(props) => props.theme.typography.heading["56/medium"]}
     }
-    p{
+
+    p {
       ${(props) => props.theme.typography.paragraph["20/400"]}
     }
-    @media (max-width: ${({ theme }) => theme.layout.container.tablet.maxWidth}) {
-      h1{
+
+    @media (width <= 768px) {
+      h1 {
         ${(props) => props.theme.typography.heading["32/medium"]}
       }
-      p{
+
+      p {
         ${(props) => props.theme.typography.paragraph["16/400"]}
       }
     }
   }
+
   article {
     display: flex;
     flex-direction: column;
@@ -44,30 +54,35 @@ export const TermsOfServiceSection = styled.section`
   display: flex;
   flex-direction: column;
   gap: ${(props) => props.theme.spacing["24"]};
+
   h2 {
     ${(props) => props.theme.typography.heading["24/medium"]}
-    @media (max-width: ${({ theme }) => theme.layout.container.tablet.maxWidth}) {
+    @media (width <= 768px) {
       ${({ theme }) => theme.typography.heading["20/medium"]}
     }
   }
+
   p {
     ${(props) => props.theme.typography.paragraph["20/400"]}
-    @media (max-width: ${({ theme }) => theme.layout.container.tablet.maxWidth}) {
+    @media (width <= 768px) {
       ${({ theme }) => theme.typography.paragraph["16/400"]}
     }
   }
+
   ul {
     list-style: disc;
     padding-left: ${(props) => props.theme.spacing["32"]};
-     ${(props) => props.theme.typography.paragraph["20/400"]}
-      @media (max-width: ${({ theme }) => theme.layout.container.tablet.maxWidth}) {
+
+    ${(props) => props.theme.typography.paragraph["20/400"]}
+    @media (width <= 768px) {
       padding-left: ${(props) => props.theme.spacing["16"]};
       ${({ theme }) => theme.typography.paragraph["16/400"]}
-     }
+    }
   }
+
   a.email {
     text-decoration: underline;
     cursor: pointer;
-    color: ${(props) => props.theme.colors.content["content-link"].light};
+    color: ${(props) => props.theme.colors.content["content-link"]};
   }
 `;

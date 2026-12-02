@@ -4,7 +4,7 @@ import {
   TermsOfServiceMainPage,
   TermsOfServiceSection,
 } from "./terms-of-service.styled";
-import { useColor } from "@/providers/theme-provider";
+import { useColor } from "@/providers/theme-hooks";
 
 export default function TermsOfServicePage() {
   const lastUpdated = "09/08/2025";

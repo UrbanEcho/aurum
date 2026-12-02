@@ -15,11 +15,10 @@ import {
   citySpotlightBogota,
   citySpotlightBogotaVideo,
   citySpotlightDarEsSalaam,
-  citySpotlightHannover,
   citySpotlightNairobi,
   citySpotlightSeville,
   blogAnnouncementIntro,
-} from "@/assets";
+} from "@/assets/index";
 
 export interface BlogPostSummary {
   readonly title: string;
@@ -35,11 +34,11 @@ export interface BlogPost extends BlogPostSummary {
   readonly status: string;
   readonly region: string;
   readonly country: string;
-  readonly partners: ReadonlyArray<string>;
+  readonly partners: readonly string[];
   readonly content: string;
 }
 
-type BlogFrontmatter = {
+interface BlogFrontmatter {
   readonly title?: string;
   readonly slug?: string;
   readonly tag?: string;
@@ -49,23 +48,12 @@ type BlogFrontmatter = {
   readonly country?: string;
   readonly region?: string;
   readonly status?: string;
-  readonly partners?: ReadonlyArray<string>;
+  readonly partners?: readonly string[];
   readonly thumbnail?: string;
   readonly excerpt?: string;
-};
+}
 
-type ViteImportMeta = ImportMeta & {
-  glob: (
-    pattern: string,
-    options: {
-      query: string;
-      import: string;
-      eager: boolean;
-    },
-  ) => Record<string, string>;
-};
-
-const markdownModules = (import.meta as ViteImportMeta).glob(
+const markdownModules = import.meta.glob<string>(
   "../../content/blog/**/*.{md,mdx}",
   {
     query: "?raw",
@@ -90,7 +78,6 @@ const thumbnailAssetMap: Record<string, string> = {
   blogImg13,
   citySpotlightBogota,
   citySpotlightDarEsSalaam,
-  citySpotlightHannover,
   citySpotlightNairobi,
   citySpotlightSeville,
   blogAnnouncementIntro,
@@ -104,8 +91,6 @@ const injectCitySpotlightFeaturedImageUrls = (content: string): string =>
     .join(citySpotlightBogota)
     .split("__CITY_SPOTLIGHT_DAR_ES_SALAAM__")
     .join(citySpotlightDarEsSalaam)
-    .split("__CITY_SPOTLIGHT_HANNOVER__")
-    .join(citySpotlightHannover)
     .split("__CITY_SPOTLIGHT_NAIROBI__")
     .join(citySpotlightNairobi)
     .split("__CITY_SPOTLIGHT_SEVILLE__")
@@ -119,13 +104,13 @@ const stripQuotes = (value: string): string =>
 const parseFrontmatter = (
   raw: string,
 ): { frontmatter: BlogFrontmatter; content: string } => {
-  const match = raw.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
+  const match = /^---\n([\s\S]*?)\n---\n?([\s\S]*)$/.exec(raw);
 
   if (!match) {
     return { frontmatter: {}, content: raw.trim() };
   }
 
-  const lines = match[1].split("\n");
+  const lines = (match[1] ?? "").split("\n");
   const frontmatter = lines.reduce<BlogFrontmatter>((acc, line, index) => {
     const separatorIndex = line.indexOf(":");
 
@@ -140,7 +125,7 @@ const parseFrontmatter = (
 
       if (isListItem && previousKey === "partners") {
         const partner = stripQuotes(line.trim().replace(/^- /, ""));
-        const partners = Array.isArray(acc.partners) ? acc.partners : [];
+        const partners = acc.partners ?? [];
         return {
           ...acc,
           partners: [...partners, partner],
@@ -158,7 +143,7 @@ const parseFrontmatter = (
     };
   }, {});
 
-  return { frontmatter, content: match[2].trim() };
+  return { frontmatter, content: (match[2] ?? "").trim() };
 };
 
 const slugFromPath = (path: string): string => {
@@ -168,7 +153,7 @@ const slugFromPath = (path: string): string => {
 };
 
 const categoryFromPath = (path: string): string => {
-  const match = path.match(/\/content\/blog\/([^/]+)\//);
+  const match = /\/content\/blog\/([^/]+)\//.exec(path);
   const raw = match?.[1] ?? "General";
   return raw.charAt(0).toUpperCase() + raw.slice(1);
 };
@@ -233,10 +218,10 @@ const compareByDateDesc = (a: BlogPost, b: BlogPost): number => {
 };
 
 const blogPosts = Object.entries(markdownModules)
-  .map(([path, raw]) => toBlogPost(path, raw as string))
+  .map(([path, raw]) => toBlogPost(path, raw))
   .sort(compareByDateDesc);
 
-export const getAllBlogPosts = (): ReadonlyArray<BlogPostSummary> =>
+export const getAllBlogPosts = (): readonly BlogPostSummary[] =>
   blogPosts.map((post): BlogPostSummary => {
     const { content, ...summary } = post;
     void content;
@@ -256,7 +241,7 @@ export interface BlogCategoryFilterOption {
 }
 
 export const getBlogCategoryFilterOptions =
-  (): ReadonlyArray<BlogCategoryFilterOption> => {
+  (): readonly BlogCategoryFilterOption[] => {
     const posts = getAllBlogPosts();
     const bySlug = new Map<string, string>();
     for (const post of posts) {
@@ -276,7 +261,7 @@ export const SPOTLIGHT_CATEGORY_SLUG = "spotlight";
 
 export const getBlogPostsByCategorySlug = (
   categorySlug: string,
-): ReadonlyArray<BlogPostSummary> =>
+): readonly BlogPostSummary[] =>
   getAllBlogPosts().filter(
     (post) => slugifyBlogCategory(post.tag) === categorySlug,
   );

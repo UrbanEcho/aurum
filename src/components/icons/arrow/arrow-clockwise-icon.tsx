@@ -1,17 +1,12 @@
 import React from "react";
-import { styled } from "styled-components";
+
+import { StyledSvg } from "../icons.styled";
 
 interface IconProps {
   size?: number;
   className?: string;
   style?: React.CSSProperties;
 }
-
-const StyledSvg = styled.svg`
-  display: inline-block;
-  vertical-align: middle;
-  overflow: hidden;
-`;
 
 export const ArrowClockwiseIcon: React.FC<IconProps> = ({
   size = 24,

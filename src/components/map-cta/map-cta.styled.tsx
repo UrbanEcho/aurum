@@ -1,7 +1,7 @@
 /**
  * @file map-cta.styled.tsx
  */
-import Button from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import styled from "styled-components";
 
 export const MapCtaMainContainer = styled.div<{ $bg: string }>`
@@ -9,17 +9,15 @@ export const MapCtaMainContainer = styled.div<{ $bg: string }>`
   height: 35rem; /** 560px */
   background: ${(props) => props.$bg};
   position: relative;
-  @media (max-width: ${({ theme }) => theme.layout.container.tablet.maxWidth}) {
+
+  @media (width <= 768px) {
     height: 400px;
   }
 `;
 
 export const MapCtaContentWrapper = styled.div<{ $imgPath: string }>`
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0;
   max-width: ${({ theme: { layout } }) => layout.container.desktop.maxWidth};
   margin: 0 auto;
   background-image: ${(props) => props.$imgPath && `url("${props.$imgPath}")`};
@@ -40,7 +38,8 @@ export const MapCtaWrapper = styled.div`
   gap: ${({ theme }) => theme.spacing[24]};
   padding: ${({ theme }) => `${theme.spacing["80"]} ${theme.spacing["104"]}`};
   z-index: 10;
-  @media (max-width: ${({ theme }) => theme.layout.container.tablet.maxWidth}) {
+
+  @media (width <= 768px) {
     padding: ${({ theme }) => `${theme.spacing["16"]} ${theme.spacing["16"]}`};
     gap: ${({ theme }) => theme.spacing["16"]};
   }
@@ -52,7 +51,7 @@ export const MapCtaHeading = styled.h2<{ $color: string }>`
   max-width: 61.5rem; /** 984px */
   text-align: center;
 
-  @media (max-width: ${({ theme }) => theme.layout.container.tablet.maxWidth}) {
+  @media (width <= 768px) {
     ${({ theme }) => theme.typography.heading["32/medium"]}
     max-width: 100%;
   }
@@ -68,10 +67,12 @@ export const MapCtaButton = styled(Button)<{
   color: ${(props) => props.$textColor};
   border: none;
   width: ${({ theme }) => theme.spacing["192"]};
+
   &:hover {
     background-color: ${(props) => props.$hoverBg};
   }
-  @media (max-width: ${({ theme }) => theme.layout.container.tablet.maxWidth}) {
+
+  @media (width <= 768px) {
     width: 100%;
     ${({ theme }) => theme.typography.label["20/regular"]}
   }

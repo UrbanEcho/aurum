@@ -1,55 +1,62 @@
-import React, { forwardRef } from 'react';
-import { useColor } from '@/providers/theme-provider';
-import { StyledButton, StyledLinkButton, IconWrapper } from './styles';
-import type { ButtonProps, LinkButtonProps } from './types';
+import { forwardRef } from "react";
+import { useColor } from "@/providers/theme-hooks";
+import { StyledButton, StyledLinkButton, IconWrapper } from "./styles";
+import type { ButtonProps, LinkButtonProps } from "./types";
 
-// Main Button Component
+/**
+ * Versatile button component supporting multiple variants, sizes, and states
+ */
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   (
     {
       children,
-      variant = 'primary',
-      size = 'medium',
+      variant = "primary",
+      size = "medium",
       disabled = false,
       loading = false,
       leftIcon,
       rightIcon,
       fullWidth = false,
       className,
-      type = 'button',
+      type = "button",
       onClick,
       onFocus,
       onBlur,
-      'aria-label': ariaLabel,
-      'data-testid': dataTestId,
+      "aria-label": ariaLabel,
+      "data-testid": dataTestId,
     },
-    ref
+    ref,
   ) => {
     // Get all colors regardless of variant to satisfy hooks rules
-    const primaryBg = useColor('background.background-brand');
-    const primaryText = useColor('content.content-primary-inverse');
-    const primaryHover = useColor('background.background-brand-hover');
-    const primaryActive = useColor('background.background-brand-pressed');
-    
-    const secondaryText = useColor('content.content-brand');
-    const secondaryHover = useColor('background.background-brand-subtle');
-    const secondaryActive = useColor('background.background-secondary-subtle-pressed');
-    const secondaryBorder = useColor('border.border-brand');
-    
-    const destructiveBg = useColor('background.background-negative');
-    const destructiveText = useColor('content.content-primary-inverse');
-    const destructiveHover = useColor('background.background-negative-hover');
-    const destructiveActive = useColor('background.background-negative-pressed');
-    const destructiveFocus = useColor('border.border-negative-focus');
-    
-    const focusRing = useColor('border.border-focus');
-    const disabledBg = useColor('background.background-disabled');
-    const disabledText = useColor('content.content-disabled');
+    const primaryBg = useColor("background.background-brand");
+    const primaryText = useColor("content.content-primary-inverse");
+    const surfaceText = useColor("content.content-primary");
+    const primaryHover = useColor("background.background-brand-hover");
+    const primaryActive = useColor("background.background-brand-pressed");
+
+    const secondaryText = useColor("content.content-brand");
+    const secondaryHover = useColor("background.background-brand-subtle");
+    const secondaryActive = useColor(
+      "background.background-secondary-subtle-pressed",
+    );
+    const secondaryBorder = useColor("border.border-brand");
+
+    const destructiveBg = useColor("background.background-negative");
+    const destructiveText = useColor("content.content-primary-inverse");
+    const destructiveHover = useColor("background.background-negative-hover");
+    const destructiveActive = useColor(
+      "background.background-negative-pressed",
+    );
+    const destructiveFocus = useColor("border.border-negative-focus");
+
+    const focusRing = useColor("border.border-focus");
+    const disabledBg = useColor("background.background-disabled");
+    const disabledText = useColor("content.content-disabled");
 
     // Select colors based on variant
     let colors;
     switch (variant) {
-      case 'primary':
+      case "primary":
         colors = {
           $bgColor: primaryBg,
           $textColor: primaryText,
@@ -60,9 +67,9 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
           $disabledTextColor: disabledText,
         };
         break;
-      case 'secondary':
+      case "secondary":
         colors = {
-          $bgColor: 'transparent',
+          $bgColor: "transparent",
           $textColor: secondaryText,
           $hoverBgColor: secondaryHover,
           $activeBgColor: secondaryActive,
@@ -72,7 +79,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
           $disabledTextColor: disabledText,
         };
         break;
-      case 'destructive':
+      case "destructive":
         colors = {
           $bgColor: destructiveBg,
           $textColor: destructiveText,
@@ -83,25 +90,25 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
           $disabledTextColor: disabledText,
         };
         break;
-      case 'ghost':
+      case "ghost":
         colors = {
-          $bgColor: 'transparent',
-          $textColor: primaryText,
-          $hoverBgColor: 'rgba(255, 255, 255, 0.1)',
-          $activeBgColor: 'rgba(255, 255, 255, 0.2)',
+          $bgColor: "transparent",
+          $textColor: surfaceText,
+          $hoverBgColor: "rgba(255, 255, 255, 0.1)",
+          $activeBgColor: "rgba(255, 255, 255, 0.2)",
           $focusRingColor: focusRing,
           $disabledBgColor: disabledBg,
           $disabledTextColor: disabledText,
         };
         break;
-      case 'link':
+      case "link":
         colors = {
-          $bgColor: 'transparent',
+          $bgColor: "transparent",
           $textColor: primaryText,
-          $hoverBgColor: 'transparent',
-          $activeBgColor: 'transparent',
+          $hoverBgColor: "transparent",
+          $activeBgColor: "transparent",
           $focusRingColor: focusRing,
-          $disabledBgColor: 'transparent',
+          $disabledBgColor: "transparent",
           $disabledTextColor: disabledText,
         };
         break;
@@ -137,22 +144,18 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         {...colors}
       >
         {leftIcon && !loading && (
-          <IconWrapper className="icon left-icon">
-            {leftIcon}
-          </IconWrapper>
+          <IconWrapper className="icon left-icon">{leftIcon}</IconWrapper>
         )}
         <>{children}</>
         {rightIcon && !loading && (
-          <IconWrapper className="icon right-icon">
-            {rightIcon}
-          </IconWrapper>
+          <IconWrapper className="icon right-icon">{rightIcon}</IconWrapper>
         )}
       </StyledButton>
     );
-  }
+  },
 );
 
-Button.displayName = 'Button';
+Button.displayName = "Button";
 
 // Link Button Component
 export const LinkButton = forwardRef<HTMLAnchorElement, LinkButtonProps>(
@@ -160,8 +163,8 @@ export const LinkButton = forwardRef<HTMLAnchorElement, LinkButtonProps>(
     {
       children,
       to,
-      variant = 'primary',
-      size = 'medium',
+      variant = "primary",
+      size = "medium",
       disabled = false,
       loading = false,
       leftIcon,
@@ -170,36 +173,40 @@ export const LinkButton = forwardRef<HTMLAnchorElement, LinkButtonProps>(
       className,
       external = false,
       replace = false,
-      'aria-label': ariaLabel,
-      'data-testid': dataTestId,
+      "aria-label": ariaLabel,
+      "data-testid": dataTestId,
     },
-    ref
+    ref,
   ) => {
     // Get all colors regardless of variant to satisfy hooks rules
-    const primaryBg = useColor('background.background-brand');
-    const primaryText = useColor('content.content-primary-inverse');
-    const primaryHover = useColor('background.background-brand-hover');
-    const primaryActive = useColor('background.background-brand-pressed');
-    
-    const secondaryText = useColor('content.content-brand');
-    const secondaryHover = useColor('background.background-brand-subtle');
-    const secondaryActive = useColor('background.background-secondary-subtle-pressed');
-    const secondaryBorder = useColor('border.border-brand');
-    
-    const destructiveBg = useColor('background.background-negative');
-    const destructiveText = useColor('content.content-primary-inverse');
-    const destructiveHover = useColor('background.background-negative-hover');
-    const destructiveActive = useColor('background.background-negative-pressed');
-    const destructiveFocus = useColor('border.border-negative-focus');
-    
-    const focusRing = useColor('border.border-focus');
-    const disabledBg = useColor('background.background-disabled');
-    const disabledText = useColor('content.content-disabled');
+    const primaryBg = useColor("background.background-brand");
+    const primaryText = useColor("content.content-primary-inverse");
+    const primaryHover = useColor("background.background-brand-hover");
+    const primaryActive = useColor("background.background-brand-pressed");
+
+    const secondaryText = useColor("content.content-brand");
+    const secondaryHover = useColor("background.background-brand-subtle");
+    const secondaryActive = useColor(
+      "background.background-secondary-subtle-pressed",
+    );
+    const secondaryBorder = useColor("border.border-brand");
+
+    const destructiveBg = useColor("background.background-negative");
+    const destructiveText = useColor("content.content-primary-inverse");
+    const destructiveHover = useColor("background.background-negative-hover");
+    const destructiveActive = useColor(
+      "background.background-negative-pressed",
+    );
+    const destructiveFocus = useColor("border.border-negative-focus");
+
+    const focusRing = useColor("border.border-focus");
+    const disabledBg = useColor("background.background-disabled");
+    const disabledText = useColor("content.content-disabled");
 
     // Select colors based on variant
     let colors;
     switch (variant) {
-      case 'primary':
+      case "primary":
         colors = {
           $bgColor: primaryBg,
           $textColor: primaryText,
@@ -210,9 +217,9 @@ export const LinkButton = forwardRef<HTMLAnchorElement, LinkButtonProps>(
           $disabledTextColor: disabledText,
         };
         break;
-      case 'secondary':
+      case "secondary":
         colors = {
-          $bgColor: 'transparent',
+          $bgColor: "transparent",
           $textColor: secondaryText,
           $hoverBgColor: secondaryHover,
           $activeBgColor: secondaryActive,
@@ -222,7 +229,7 @@ export const LinkButton = forwardRef<HTMLAnchorElement, LinkButtonProps>(
           $disabledTextColor: disabledText,
         };
         break;
-      case 'destructive':
+      case "destructive":
         colors = {
           $bgColor: destructiveBg,
           $textColor: destructiveText,
@@ -250,15 +257,11 @@ export const LinkButton = forwardRef<HTMLAnchorElement, LinkButtonProps>(
     const buttonContent = (
       <>
         {leftIcon && !loading && (
-          <IconWrapper className="icon left-icon">
-            {leftIcon}
-          </IconWrapper>
+          <IconWrapper className="icon left-icon">{leftIcon}</IconWrapper>
         )}
         <span>{children}</span>
         {rightIcon && !loading && (
-          <IconWrapper className="icon right-icon">
-            {rightIcon}
-          </IconWrapper>
+          <IconWrapper className="icon right-icon">{rightIcon}</IconWrapper>
         )}
       </>
     );
@@ -266,7 +269,7 @@ export const LinkButton = forwardRef<HTMLAnchorElement, LinkButtonProps>(
     if (external) {
       return (
         <a
-          ref={ref as React.Ref<HTMLAnchorElement>}
+          ref={ref}
           href={to}
           target="_blank"
           rel="noopener noreferrer"
@@ -274,10 +277,10 @@ export const LinkButton = forwardRef<HTMLAnchorElement, LinkButtonProps>(
           aria-label={ariaLabel}
           data-testid={dataTestId}
           style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            textDecoration: 'none',
-            pointerEvents: isDisabled ? 'none' : 'auto',
+            display: "inline-flex",
+            alignItems: "center",
+            textDecoration: "none",
+            pointerEvents: isDisabled ? "none" : "auto",
           }}
         >
           <StyledButton
@@ -309,15 +312,15 @@ export const LinkButton = forwardRef<HTMLAnchorElement, LinkButtonProps>(
         $loading={loading}
         {...colors}
         style={{
-          pointerEvents: isDisabled ? 'none' : 'auto',
+          pointerEvents: isDisabled ? "none" : "auto",
         }}
       >
         {buttonContent}
       </StyledLinkButton>
     );
-  }
+  },
 );
 
-LinkButton.displayName = 'LinkButton';
+LinkButton.displayName = "LinkButton";
 
 export default Button;

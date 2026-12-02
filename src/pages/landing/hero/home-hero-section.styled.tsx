@@ -1,10 +1,12 @@
-import Button from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import styled from "styled-components";
 
 /**
  * ================ MAIN CONTAINER ==============
  */
-export const HomeHeroSectionMainContainer = styled.div``;
+export const HomeHeroSectionMainContainer = styled.div`
+  position: relative;
+`;
 
 export const HomeHeroSectionContentWrapper = styled.div`
   max-width: 1440px;
@@ -14,7 +16,8 @@ export const HomeHeroSectionContentWrapper = styled.div`
   align-items: center;
   justify-content: center;
   gap: 64px;
-  @media (max-width: ${({ theme }) => theme.layout.container.tablet.maxWidth}) {
+
+  @media (width <= 768px) {
     flex-direction: column-reverse;
     padding: ${(props) =>
       `${props.theme.spacing["16"]} ${props.theme.spacing["16"]} ${props.theme.spacing["40"]} ${props.theme.spacing["16"]}`};
@@ -32,13 +35,14 @@ export const HomeheroSectionLeftContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 40px;
-  @media (max-width: ${({ theme }) => theme.layout.container.tablet.maxWidth}) {
+
+  @media (width <= 768px) {
     width: 100%;
   }
 `;
 export const HomeheroSectionLeftTopHeader = styled.h1`
   ${({ theme }) => theme.typography.heading["56/medium"]}
-  @media (max-width: ${({ theme }) => theme.layout.container.tablet.maxWidth}) {
+  @media (width <= 768px) {
     ${({ theme }) => theme.typography.heading["32/medium"]}
     text-align: center;
   }
@@ -55,7 +59,8 @@ export const HomeheroSectionLeftTopHeaderSpecialText = styled.span<{
 export const HomeheroSectionLeftCtaContainer = styled.div`
   display: flex;
   gap: 24px;
-  @media (max-width: ${({ theme }) => theme.layout.container.tablet.maxWidth}) {
+
+  @media (width <= 768px) {
     flex-direction: column;
     align-items: center;
   }
@@ -66,7 +71,8 @@ export const HomeheroSectionLeftCtaButton = styled(Button)<{
 }>`
   width: 200px;
   padding: 1rem;
-  @media (max-width: ${({ theme }) => theme.layout.container.tablet.maxWidth}) {
+
+  @media (width <= 768px) {
     width: 100%;
     padding: ${({ theme }) => `${theme.spacing["16"]} ${theme.spacing["08"]}`};
   }
@@ -81,7 +87,8 @@ export const HomeheroSectionRightContainer = styled.div`
   display: flex;
   flex-direction: column;
   position: relative;
-  @media (max-width: ${({ theme }) => theme.layout.container.tablet.maxWidth}) {
+
+  @media (width <= 768px) {
     width: 100%;
   }
 `;
@@ -93,7 +100,7 @@ export const HomeheroSectionRightContainerImage = styled.img.attrs({
   object-fit: contain;
   object-position: center;
 
-  @media (max-width: ${({ theme }) => theme.layout.container.tablet.maxWidth}) {
+  @media (width <= 768px) {
     width: 100%;
     object-fit: cover;
   }

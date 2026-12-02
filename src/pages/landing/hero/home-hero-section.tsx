@@ -1,7 +1,8 @@
 import { useNavigate } from "react-router-dom";
 
-import { heroImg } from "@/assets";
-import { useColor } from "@/providers/theme-provider";
+import { heroImg } from "@/assets/index";
+import { useColor } from "@/providers/theme-hooks";
+import { openPlatform, platformRequestAccessUrl } from "@/utils/platform";
 import {
   HomeHeroSectionMainContainer,
   HomeHeroSectionContentWrapper,
@@ -16,8 +17,8 @@ import {
 
 export default function HomeHeroSection() {
   const navigate = useNavigate();
-  const handleBookDemo = () => {
-    navigate("/schedule-demo");
+  const handleAccessPlatform = () => {
+    openPlatform(platformRequestAccessUrl);
   };
 
   return (
@@ -35,13 +36,15 @@ export default function HomeHeroSection() {
           <HomeheroSectionLeftCtaContainer>
             <HomeheroSectionLeftCtaButton
               variant="primary"
-              onClick={handleBookDemo}
+              onClick={handleAccessPlatform}
             >
-              Book a Demo
+              Request Access
             </HomeheroSectionLeftCtaButton>
             <HomeheroSectionLeftCtaButton
               variant="secondary"
-              onClick={() => navigate("/product")}
+              onClick={() => {
+                navigate("/product");
+              }}
             >
               Learn More
             </HomeheroSectionLeftCtaButton>

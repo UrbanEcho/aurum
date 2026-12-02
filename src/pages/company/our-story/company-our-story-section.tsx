@@ -1,4 +1,4 @@
-import { companyStoryImg } from "@/assets";
+import { companyStoryImg } from "@/assets/index";
 import {
   CompanyOurStoryContent,
   CompanyOurStoryCopy,

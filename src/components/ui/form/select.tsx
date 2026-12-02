@@ -1,11 +1,13 @@
-import React, { forwardRef, useState, useRef, useCallback, useMemo } from 'react';
-import styled from 'styled-components';
-import { useColor } from '@/providers/theme-provider';
-import type { SelectProps, SelectOption } from './types';
+import styled from "styled-components";
+import * as React from "react";
+import { forwardRef, useState, useRef, useCallback, useMemo } from "react";
+
+import { useColor } from "@/providers/theme-hooks";
+import type { SelectProps, SelectOption } from "./types";
 
 // Styled components
 const SelectContainer = styled.div<{
-  $size: 'small' | 'medium' | 'large';
+  $size: "small" | "medium" | "large";
   $error: boolean;
   $disabled: boolean;
   $borderColor: string;
@@ -19,25 +21,30 @@ const SelectContainer = styled.div<{
 }>`
   position: relative;
   width: 100%;
-  height: ${props => {
+  height: ${(props) => {
     switch (props.$size) {
-      case 'small': return '36px';
-      case 'large': return '48px';
-      default: return '42px';
+      case "small":
+        return "36px";
+      case "large":
+        return "48px";
+      default:
+        return "42px";
     }
   }};
-  background-color: ${props => props.$disabled ? props.$disabledBgColor : props.$bgColor};
-  border: 1px solid ${props => {
-    if (props.$error) return props.$errorBorderColor;
-    return props.$borderColor;
-  }};
+  background-color: ${(props) =>
+    props.$disabled ? props.$disabledBgColor : props.$bgColor};
+  border: 1px solid
+    ${(props) => {
+      if (props.$error) return props.$errorBorderColor;
+      return props.$borderColor;
+    }};
   border-radius: 6px;
   transition: all 0.2s ease-in-out;
-  cursor: ${props => props.$disabled ? 'not-allowed' : 'pointer'};
-  opacity: ${props => props.$disabled ? 0.6 : 1};
+  cursor: ${(props) => (props.$disabled ? "not-allowed" : "pointer")};
+  opacity: ${(props) => (props.$disabled ? 0.6 : 1)};
 
   &:hover {
-    border-color: ${props => {
+    border-color: ${(props) => {
       if (props.$disabled) return;
       if (props.$error) return props.$errorBorderColor;
       return props.$focusBorderColor;
@@ -45,14 +52,17 @@ const SelectContainer = styled.div<{
   }
 
   &:focus-within {
-    border-color: ${props => props.$error ? props.$errorBorderColor : props.$focusBorderColor};
-    outline: 2px solid ${props => props.$error ? props.$errorBorderColor : props.$focusBorderColor}20;
+    border-color: ${(props) =>
+      props.$error ? props.$errorBorderColor : props.$focusBorderColor};
+    outline: 2px solid
+      ${(props) =>
+        props.$error ? props.$errorBorderColor : props.$focusBorderColor}20;
     outline-offset: 2px;
   }
 `;
 
 const SelectButton = styled.button<{
-  $size: 'small' | 'medium' | 'large';
+  $size: "small" | "medium" | "large";
   $disabled: boolean;
   $textColor: string;
   $disabledTextColor: string;
@@ -67,20 +77,23 @@ const SelectButton = styled.button<{
   padding: 0 12px;
   background: transparent;
   border: none;
-  color: ${props => {
+  color: ${(props) => {
     if (props.$disabled) return props.$disabledTextColor;
     return props.$hasValue ? props.$textColor : props.$placeholderColor;
   }};
-  font-size: ${props => {
+  font-size: ${(props) => {
     switch (props.$size) {
-      case 'small': return '12px';
-      case 'large': return '16px';
-      default: return '14px';
+      case "small":
+        return "12px";
+      case "large":
+        return "16px";
+      default:
+        return "14px";
     }
   }};
   font-weight: 400;
   text-align: left;
-  cursor: ${props => props.$disabled ? 'not-allowed' : 'pointer'};
+  cursor: ${(props) => (props.$disabled ? "not-allowed" : "pointer")};
   outline: none;
 
   &:focus {
@@ -93,7 +106,7 @@ const SelectValue = styled.span<{ $hasValue: boolean }>`
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: ${props => props.$hasValue ? 'inherit' : 'inherit'};
+  color: ${(props) => (props.$hasValue ? "inherit" : "inherit")};
 `;
 
 const ChevronIcon = styled.span<{ $isOpen: boolean }>`
@@ -102,8 +115,8 @@ const ChevronIcon = styled.span<{ $isOpen: boolean }>`
   height: 0;
   border-left: 4px solid transparent;
   border-right: 4px solid transparent;
-  border-top: 4px solid currentColor;
-  transform: ${props => props.$isOpen ? 'rotate(180deg)' : 'rotate(0deg)'};
+  border-top: 4px solid currentcolor;
+  transform: ${(props) => (props.$isOpen ? "rotate(180deg)" : "rotate(0deg)")};
   transition: transform 0.2s ease-in-out;
   margin-left: 8px;
   flex-shrink: 0;
@@ -121,13 +134,13 @@ const DropdownContainer = styled.div<{
   left: 0;
   right: 0;
   z-index: 1000;
-  background-color: ${props => props.$bgColor};
-  border: 1px solid ${props => props.$borderColor};
+  background-color: ${(props) => props.$bgColor};
+  border: 1px solid ${(props) => props.$borderColor};
   border-radius: 6px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 15%);
   max-height: 200px;
   overflow-y: auto;
-  display: ${props => props.$isOpen ? 'block' : 'none'};
+  display: ${(props) => (props.$isOpen ? "block" : "none")};
   margin-top: 4px;
 `;
 
@@ -145,22 +158,25 @@ const DropdownItem = styled.button<{
   gap: 8px;
   width: 100%;
   padding: 8px 12px;
-  background-color: ${props => props.$isSelected ? props.$selectedBgColor : props.$bgColor};
-  color: ${props => {
+  background-color: ${(props) =>
+    props.$isSelected ? props.$selectedBgColor : props.$bgColor};
+  color: ${(props) => {
     if (props.$isDisabled) return props.$disabledTextColor;
     return props.$isSelected ? props.$selectedTextColor : props.$textColor;
   }};
   border: none;
   text-align: left;
-  cursor: ${props => props.$isDisabled ? 'not-allowed' : 'pointer'};
+  cursor: ${(props) => (props.$isDisabled ? "not-allowed" : "pointer")};
   font-size: 14px;
   font-weight: 400;
   transition: all 0.2s ease-in-out;
-  opacity: ${props => props.$isDisabled ? 0.5 : 1};
+  opacity: ${(props) => (props.$isDisabled ? 0.5 : 1)};
 
   &:hover {
-    background-color: ${props => props.$isDisabled ? props.$bgColor : props.$selectedBgColor};
-    color: ${props => props.$isDisabled ? props.$disabledTextColor : props.$selectedTextColor};
+    background-color: ${(props) =>
+      props.$isDisabled ? props.$bgColor : props.$selectedBgColor};
+    color: ${(props) =>
+      props.$isDisabled ? props.$disabledTextColor : props.$selectedTextColor};
   }
 `;
 
@@ -171,14 +187,14 @@ const SearchInput = styled.input<{
   width: 100%;
   padding: 8px 12px;
   border: none;
-  border-bottom: 1px solid ${props => props.$placeholderColor}40;
+  border-bottom: 1px solid ${(props) => props.$placeholderColor}40;
   background: transparent;
-  color: ${props => props.$textColor};
+  color: ${(props) => props.$textColor};
   font-size: 14px;
   outline: none;
 
   &::placeholder {
-    color: ${props => props.$placeholderColor};
+    color: ${(props) => props.$placeholderColor};
   }
 `;
 
@@ -187,7 +203,7 @@ const NoOptionsMessage = styled.div<{
 }>`
   padding: 12px;
   text-align: center;
-  color: ${props => props.$textColor};
+  color: ${(props) => props.$textColor};
   font-size: 14px;
   font-style: italic;
 `;
@@ -195,11 +211,11 @@ const NoOptionsMessage = styled.div<{
 export const Select = forwardRef<HTMLButtonElement, SelectProps>(
   (
     {
-      options = [],
-      value = '',
-      defaultValue = '',
-      placeholder = 'Select an option',
-      size = 'medium',
+      options,
+      value = "",
+      defaultValue = "",
+      placeholder = "Select an option",
+      size = "medium",
       disabled = false,
       error = false,
       searchable = false,
@@ -208,24 +224,24 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(
       onFocus,
       onBlur,
       className,
-      'data-testid': dataTestId,
+      "data-testid": dataTestId,
     },
-    ref
+    ref,
   ) => {
     const colors = {
-      borderColor: useColor('border.border-secondary'),
-      focusBorderColor: useColor('border.border-focus'),
-      errorBorderColor: useColor('border.border-negative'),
-      bgColor: useColor('surface.surface-l0'),
-      disabledBgColor: useColor('background.background-disabled'),
-      textColor: useColor('content.content-primary'),
-      disabledTextColor: useColor('content.content-disabled'),
-      placeholderColor: useColor('content.content-tertiary'),
-      selectedBgColor: useColor('background.background-selected'),
+      borderColor: useColor("border.border-secondary"),
+      focusBorderColor: useColor("border.border-focus"),
+      errorBorderColor: useColor("border.border-negative"),
+      bgColor: useColor("surface.surface-l0"),
+      disabledBgColor: useColor("background.background-disabled"),
+      textColor: useColor("content.content-primary"),
+      disabledTextColor: useColor("content.content-disabled"),
+      placeholderColor: useColor("content.content-tertiary"),
+      selectedBgColor: useColor("background.background-selected"),
     };
 
     const [isOpen, setIsOpen] = useState(false);
-    const [searchTerm, setSearchTerm] = useState('');
+    const [searchTerm, setSearchTerm] = useState("");
     const [selectedValue, setSelectedValue] = useState(value || defaultValue);
     const containerRef = useRef<HTMLDivElement>(null);
     const searchInputRef = useRef<HTMLInputElement>(null);
@@ -233,25 +249,29 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(
     // Filter options based on search term
     const filteredOptions = useMemo(() => {
       if (!searchable || !searchTerm) return options;
-      return options.filter(option =>
-        option.label.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        option.value.toLowerCase().includes(searchTerm.toLowerCase())
+      return options.filter(
+        (option) =>
+          option.label.toLowerCase().includes(searchTerm.toLowerCase()) ||
+          option.value.toLowerCase().includes(searchTerm.toLowerCase()),
       );
     }, [options, searchTerm, searchable]);
 
     // Get selected option
     const selectedOption = useMemo(() => {
-      return options.find(option => option.value === selectedValue);
+      return options.find((option) => option.value === selectedValue);
     }, [options, selectedValue]);
 
     // Merge refs
-    const mergedRef = useCallback((el: HTMLButtonElement) => {
-      if (typeof ref === 'function') {
-        ref(el);
-      } else if (ref) {
-        (ref as React.MutableRefObject<HTMLButtonElement | null>).current = el;
-      }
-    }, [ref]);
+    const mergedRef = useCallback(
+      (el: HTMLButtonElement) => {
+        if (typeof ref === "function") {
+          ref(el);
+        } else if (ref) {
+          ref.current = el;
+        }
+      },
+      [ref],
+    );
 
     const handleToggle = () => {
       if (disabled) return;
@@ -264,17 +284,17 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(
 
     const handleSelect = (option: SelectOption) => {
       if (option.disabled) return;
-      
+
       setSelectedValue(option.value);
       setIsOpen(false);
-      setSearchTerm('');
+      setSearchTerm("");
       onChange?.(option.value);
     };
 
     const handleClear = (e: React.MouseEvent) => {
       e.stopPropagation();
-      setSelectedValue('');
-      onChange?.('');
+      setSelectedValue("");
+      onChange?.("");
     };
 
     const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -282,9 +302,9 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(
     };
 
     const handleKeyDown = (e: React.KeyboardEvent) => {
-      if (e.key === 'Escape') {
+      if (e.key === "Escape") {
         setIsOpen(false);
-        setSearchTerm('');
+        setSearchTerm("");
       }
     };
 
@@ -297,28 +317,37 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(
       // Close dropdown after a short delay to allow clicking on items
       setTimeout(() => {
         setIsOpen(false);
-        setSearchTerm('');
+        setSearchTerm("");
       }, 150);
     };
 
     // Close dropdown when clicking outside
     React.useEffect(() => {
       const handleClickOutside = (event: MouseEvent) => {
-        if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
+        if (
+          containerRef.current &&
+          !containerRef.current.contains(event.target as Node)
+        ) {
           setIsOpen(false);
-          setSearchTerm('');
+          setSearchTerm("");
         }
       };
 
-      document.addEventListener('mousedown', handleClickOutside);
-      return () => document.removeEventListener('mousedown', handleClickOutside);
+      document.addEventListener("mousedown", handleClickOutside);
+      return () => {
+        document.removeEventListener("mousedown", handleClickOutside);
+      };
     }, []);
 
     const hasValue = Boolean(selectedValue);
-    const displayValue = selectedOption?.label || placeholder;
+    const displayValue = selectedOption?.label ?? placeholder;
 
     return (
-      <div ref={containerRef} className={className} style={{ position: 'relative' }}>
+      <div
+        ref={containerRef}
+        className={className}
+        style={{ position: "relative" }}
+      >
         <SelectContainer
           $size={size}
           $error={Boolean(error)}
@@ -348,21 +377,19 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(
             $placeholderColor={colors.placeholderColor}
             $hasValue={hasValue}
           >
-            <SelectValue $hasValue={hasValue}>
-              {displayValue}
-            </SelectValue>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+            <SelectValue $hasValue={hasValue}>{displayValue}</SelectValue>
+            <div style={{ display: "flex", alignItems: "center", gap: "4px" }}>
               {clearable && hasValue && (
                 <button
                   type="button"
                   onClick={handleClear}
                   style={{
-                    background: 'none',
-                    border: 'none',
-                    color: 'inherit',
-                    cursor: 'pointer',
-                    padding: '2px',
-                    fontSize: '12px',
+                    background: "none",
+                    border: "none",
+                    color: "inherit",
+                    cursor: "pointer",
+                    padding: "2px",
+                    fontSize: "12px",
                   }}
                   aria-label="Clear selection"
                 >
@@ -393,7 +420,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(
               $placeholderColor={colors.placeholderColor}
             />
           )}
-          
+
           {filteredOptions.length > 0 ? (
             filteredOptions.map((option) => (
               <DropdownItem
@@ -405,7 +432,9 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(
                 $textColor={colors.textColor}
                 $selectedTextColor={colors.textColor}
                 $disabledTextColor={colors.disabledTextColor}
-                onClick={() => handleSelect(option)}
+                onClick={() => {
+                  handleSelect(option);
+                }}
                 type="button"
                 disabled={option.disabled}
               >
@@ -421,9 +450,9 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(
         </DropdownContainer>
       </div>
     );
-  }
+  },
 );
 
-Select.displayName = 'Select';
+Select.displayName = "Select";
 
 export default Select;

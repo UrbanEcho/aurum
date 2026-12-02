@@ -1,8 +1,8 @@
-// styled.d.ts
 import "styled-components";
-import type { AppThemeType } from "./lib/theme";
+import type { AppThemeType } from "@/styles/theme";
 
 declare module "styled-components" {
-  // eslint-disable-next-line @typescript-eslint/no-empty-interface, @typescript-eslint/no-empty-object-type
-  export interface DefaultTheme extends AppThemeType {}
+  export interface DefaultTheme extends AppThemeType {
+    readonly __appThemeBrand?: never;
+  }
 }

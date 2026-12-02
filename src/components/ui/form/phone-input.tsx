@@ -1,25 +1,27 @@
-import React, { forwardRef, useState, useRef, useCallback } from 'react';
-import styled from 'styled-components';
-import { useColor } from '@/providers/theme-provider';
-import type { PhoneInputProps, Country } from './types';
+import styled from "styled-components";
+import * as React from "react";
+import { forwardRef, useState, useRef, useCallback } from "react";
+
+import { useColor } from "@/providers/theme-hooks";
+import type { PhoneInputProps, Country } from "./types";
 
 // Country data - you can expand this with more countries
-const COUNTRIES: Country[] = [
-  { code: 'CH', name: 'Switzerland', dialCode: '+41', flag: '🇨🇭' },
-  { code: 'US', name: 'United States', dialCode: '+1', flag: '🇺🇸' },
-  { code: 'DE', name: 'Germany', dialCode: '+49', flag: '🇩🇪' },
-  { code: 'FR', name: 'France', dialCode: '+33', flag: '🇫🇷' },
-  { code: 'GB', name: 'United Kingdom', dialCode: '+44', flag: '🇬🇧' },
-  { code: 'IT', name: 'Italy', dialCode: '+39', flag: '🇮🇹' },
-  { code: 'ES', name: 'Spain', dialCode: '+34', flag: '🇪🇸' },
-  { code: 'NL', name: 'Netherlands', dialCode: '+31', flag: '🇳🇱' },
-  { code: 'AT', name: 'Austria', dialCode: '+43', flag: '🇦🇹' },
-  { code: 'BE', name: 'Belgium', dialCode: '+32', flag: '🇧🇪' },
+const COUNTRIES: [Country, ...Country[]] = [
+  { code: "CH", name: "Switzerland", dialCode: "+41", flag: "🇨🇭" },
+  { code: "US", name: "United States", dialCode: "+1", flag: "🇺🇸" },
+  { code: "DE", name: "Germany", dialCode: "+49", flag: "🇩🇪" },
+  { code: "FR", name: "France", dialCode: "+33", flag: "🇫🇷" },
+  { code: "GB", name: "United Kingdom", dialCode: "+44", flag: "🇬🇧" },
+  { code: "IT", name: "Italy", dialCode: "+39", flag: "🇮🇹" },
+  { code: "ES", name: "Spain", dialCode: "+34", flag: "🇪🇸" },
+  { code: "NL", name: "Netherlands", dialCode: "+31", flag: "🇳🇱" },
+  { code: "AT", name: "Austria", dialCode: "+43", flag: "🇦🇹" },
+  { code: "BE", name: "Belgium", dialCode: "+32", flag: "🇧🇪" },
 ];
 
 // Styled components
 const PhoneInputContainer = styled.div<{
-  $size: 'small' | 'medium' | 'large';
+  $size: "small" | "medium" | "large";
   $error: boolean;
   $disabled: boolean;
   $borderColor: string;
@@ -31,25 +33,30 @@ const PhoneInputContainer = styled.div<{
   display: flex;
   align-items: center;
   width: 100%;
-  height: ${props => {
+  height: ${(props) => {
     switch (props.$size) {
-      case 'small': return '36px';
-      case 'large': return '48px';
-      default: return '42px';
+      case "small":
+        return "36px";
+      case "large":
+        return "48px";
+      default:
+        return "42px";
     }
   }};
-  background-color: ${props => props.$disabled ? props.$disabledBgColor : props.$bgColor};
-  border: 1px solid ${props => {
-    if (props.$error) return props.$errorBorderColor;
-    return props.$borderColor;
-  }};
+  background-color: ${(props) =>
+    props.$disabled ? props.$disabledBgColor : props.$bgColor};
+  border: 1px solid
+    ${(props) => {
+      if (props.$error) return props.$errorBorderColor;
+      return props.$borderColor;
+    }};
   border-radius: 6px;
   transition: all 0.2s ease-in-out;
-  cursor: ${props => props.$disabled ? 'not-allowed' : 'text'};
-  opacity: ${props => props.$disabled ? 0.6 : 1};
+  cursor: ${(props) => (props.$disabled ? "not-allowed" : "text")};
+  opacity: ${(props) => (props.$disabled ? 0.6 : 1)};
 
   &:hover {
-    border-color: ${props => {
+    border-color: ${(props) => {
       if (props.$disabled) return;
       if (props.$error) return props.$errorBorderColor;
       return props.$focusBorderColor;
@@ -57,14 +64,17 @@ const PhoneInputContainer = styled.div<{
   }
 
   &:focus-within {
-    border-color: ${props => props.$error ? props.$errorBorderColor : props.$focusBorderColor};
-    outline: 2px solid ${props => props.$error ? props.$errorBorderColor : props.$focusBorderColor}20;
+    border-color: ${(props) =>
+      props.$error ? props.$errorBorderColor : props.$focusBorderColor};
+    outline: 2px solid
+      ${(props) =>
+        props.$error ? props.$errorBorderColor : props.$focusBorderColor}20;
     outline-offset: 2px;
   }
 `;
 
 const CountrySelector = styled.button<{
-  $size: 'small' | 'medium' | 'large';
+  $size: "small" | "medium" | "large";
   $disabled: boolean;
   $bgColor: string;
   $textColor: string;
@@ -75,23 +85,28 @@ const CountrySelector = styled.button<{
   gap: 8px;
   padding: 0 12px;
   height: 100%;
-  background-color: ${props => props.$bgColor};
+  background-color: ${(props) => props.$bgColor};
   border: none;
-  border-right: 1px solid ${props => props.$bgColor};
-  color: ${props => props.$disabled ? props.$disabledTextColor : props.$textColor};
-  cursor: ${props => props.$disabled ? 'not-allowed' : 'pointer'};
-  font-size: ${props => {
+  border-right: 1px solid ${(props) => props.$bgColor};
+  color: ${(props) =>
+    props.$disabled ? props.$disabledTextColor : props.$textColor};
+  cursor: ${(props) => (props.$disabled ? "not-allowed" : "pointer")};
+  font-size: ${(props) => {
     switch (props.$size) {
-      case 'small': return '12px';
-      case 'large': return '16px';
-      default: return '14px';
+      case "small":
+        return "12px";
+      case "large":
+        return "16px";
+      default:
+        return "14px";
     }
   }};
   font-weight: 500;
   transition: all 0.2s ease-in-out;
 
   &:hover {
-    background-color: ${props => props.$disabled ? props.$bgColor : `${props.$bgColor}80`};
+    background-color: ${(props) =>
+      props.$disabled ? props.$bgColor : `${props.$bgColor}80`};
   }
 
   &:focus {
@@ -100,7 +115,7 @@ const CountrySelector = styled.button<{
 `;
 
 const PhoneNumberInput = styled.input<{
-  $size: 'small' | 'medium' | 'large';
+  $size: "small" | "medium" | "large";
   $textColor: string;
   $disabledTextColor: string;
   $placeholderColor: string;
@@ -110,23 +125,26 @@ const PhoneNumberInput = styled.input<{
   padding: 0 12px;
   border: none;
   background: transparent;
-  color: ${props => props.$textColor};
-  font-size: ${props => {
+  color: ${(props) => props.$textColor};
+  font-size: ${(props) => {
     switch (props.$size) {
-      case 'small': return '12px';
-      case 'large': return '16px';
-      default: return '14px';
+      case "small":
+        return "12px";
+      case "large":
+        return "16px";
+      default:
+        return "14px";
     }
   }};
   font-weight: 400;
   outline: none;
 
   &::placeholder {
-    color: ${props => props.$placeholderColor};
+    color: ${(props) => props.$placeholderColor};
   }
 
   &:disabled {
-    color: ${props => props.$disabledTextColor};
+    color: ${(props) => props.$disabledTextColor};
     cursor: not-allowed;
   }
 `;
@@ -142,13 +160,13 @@ const DropdownContainer = styled.div<{
   left: 0;
   right: 0;
   z-index: 1000;
-  background-color: ${props => props.$bgColor};
-  border: 1px solid ${props => props.$borderColor};
+  background-color: ${(props) => props.$bgColor};
+  border: 1px solid ${(props) => props.$borderColor};
   border-radius: 6px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 15%);
   max-height: 200px;
   overflow-y: auto;
-  display: ${props => props.$isOpen ? 'block' : 'none'};
+  display: ${(props) => (props.$isOpen ? "block" : "none")};
 `;
 
 const DropdownItem = styled.button<{
@@ -163,8 +181,10 @@ const DropdownItem = styled.button<{
   gap: 8px;
   width: 100%;
   padding: 8px 12px;
-  background-color: ${props => props.$isSelected ? props.$selectedBgColor : props.$bgColor};
-  color: ${props => props.$isSelected ? props.$selectedTextColor : props.$textColor};
+  background-color: ${(props) =>
+    props.$isSelected ? props.$selectedBgColor : props.$bgColor};
+  color: ${(props) =>
+    props.$isSelected ? props.$selectedTextColor : props.$textColor};
   border: none;
   text-align: left;
   cursor: pointer;
@@ -173,8 +193,8 @@ const DropdownItem = styled.button<{
   transition: all 0.2s ease-in-out;
 
   &:hover {
-    background-color: ${props => props.$selectedBgColor};
-    color: ${props => props.$selectedTextColor};
+    background-color: ${(props) => props.$selectedBgColor};
+    color: ${(props) => props.$selectedTextColor};
   }
 `;
 
@@ -184,19 +204,19 @@ const ChevronIcon = styled.span<{ $isOpen: boolean }>`
   height: 0;
   border-left: 4px solid transparent;
   border-right: 4px solid transparent;
-  border-top: 4px solid currentColor;
-  transform: ${props => props.$isOpen ? 'rotate(180deg)' : 'rotate(0deg)'};
+  border-top: 4px solid currentcolor;
+  transform: ${(props) => (props.$isOpen ? "rotate(180deg)" : "rotate(0deg)")};
   transition: transform 0.2s ease-in-out;
 `;
 
 export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
   (
     {
-      value = '',
-      defaultValue = '',
-      defaultCountry = 'CH',
-      placeholder = 'Enter phone number',
-      size = 'medium',
+      value = "",
+      defaultValue = "",
+      defaultCountry = "CH",
+      placeholder = "Enter phone number",
+      size = "medium",
       disabled = false,
       error = false,
       onChange,
@@ -206,39 +226,42 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
       name,
       required,
       className,
-      'data-testid': dataTestId,
+      "data-testid": dataTestId,
     },
-    ref
+    ref,
   ) => {
     const colors = {
-      borderColor: useColor('border.border-secondary'),
-      focusBorderColor: useColor('border.border-focus'),
-      errorBorderColor: useColor('border.border-negative'),
-      bgColor: useColor('surface.surface-l0'),
-      disabledBgColor: useColor('background.background-disabled'),
-      textColor: useColor('content.content-primary'),
-      disabledTextColor: useColor('content.content-disabled'),
-      placeholderColor: useColor('content.content-tertiary'),
-      selectedBgColor: useColor('background.background-selected'),
+      borderColor: useColor("border.border-secondary"),
+      focusBorderColor: useColor("border.border-focus"),
+      errorBorderColor: useColor("border.border-negative"),
+      bgColor: useColor("surface.surface-l0"),
+      disabledBgColor: useColor("background.background-disabled"),
+      textColor: useColor("content.content-primary"),
+      disabledTextColor: useColor("content.content-disabled"),
+      placeholderColor: useColor("content.content-tertiary"),
+      selectedBgColor: useColor("background.background-selected"),
     };
 
     const [isDropdownOpen, setIsDropdownOpen] = useState(false);
     const [selectedCountry, setSelectedCountry] = useState<Country>(
-      COUNTRIES.find(c => c.code === defaultCountry) || COUNTRIES[0]
+      COUNTRIES.find((c) => c.code === defaultCountry) ?? COUNTRIES[0],
     );
     const [phoneNumber, setPhoneNumber] = useState(value || defaultValue);
     const containerRef = useRef<HTMLDivElement>(null);
     const inputRef = useRef<HTMLInputElement>(null);
 
     // Merge refs
-    const mergedRef = useCallback((el: HTMLInputElement) => {
-      inputRef.current = el;
-      if (typeof ref === 'function') {
-        ref(el);
-      } else if (ref) {
-        (ref as React.RefObject<HTMLInputElement | null>).current = el;
-      }
-    }, [ref]);
+    const mergedRef = useCallback(
+      (el: HTMLInputElement) => {
+        inputRef.current = el;
+        if (typeof ref === "function") {
+          ref(el);
+        } else if (ref) {
+          ref.current = el;
+        }
+      },
+      [ref],
+    );
 
     const handleCountrySelect = (country: Country) => {
       setSelectedCountry(country);
@@ -260,11 +283,13 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
     const handleBlur = (e: React.FocusEvent<HTMLInputElement>) => {
       onBlur?.(e);
       // Close dropdown after a short delay to allow clicking on items
-      setTimeout(() => setIsDropdownOpen(false), 150);
+      setTimeout(() => {
+        setIsDropdownOpen(false);
+      }, 150);
     };
 
     const handleKeyDown = (e: React.KeyboardEvent) => {
-      if (e.key === 'Escape') {
+      if (e.key === "Escape") {
         setIsDropdownOpen(false);
       }
     };
@@ -272,17 +297,26 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
     // Close dropdown when clicking outside
     React.useEffect(() => {
       const handleClickOutside = (event: MouseEvent) => {
-        if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
+        if (
+          containerRef.current &&
+          !containerRef.current.contains(event.target as Node)
+        ) {
           setIsDropdownOpen(false);
         }
       };
 
-      document.addEventListener('mousedown', handleClickOutside);
-      return () => document.removeEventListener('mousedown', handleClickOutside);
+      document.addEventListener("mousedown", handleClickOutside);
+      return () => {
+        document.removeEventListener("mousedown", handleClickOutside);
+      };
     }, []);
 
     return (
-      <div ref={containerRef} className={className} style={{ position: 'relative' }}>
+      <div
+        ref={containerRef}
+        className={className}
+        style={{ position: "relative" }}
+      >
         <PhoneInputContainer
           $size={size}
           $error={Boolean(error)}
@@ -299,7 +333,9 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
             $bgColor={colors.bgColor}
             $textColor={colors.textColor}
             $disabledTextColor={colors.disabledTextColor}
-            onClick={() => !disabled && setIsDropdownOpen(!isDropdownOpen)}
+            onClick={() => {
+              if (!disabled) setIsDropdownOpen(!isDropdownOpen);
+            }}
             type="button"
             disabled={disabled}
           >
@@ -343,7 +379,9 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
               $selectedBgColor={colors.selectedBgColor}
               $textColor={colors.textColor}
               $selectedTextColor={colors.textColor}
-              onClick={() => handleCountrySelect(country)}
+              onClick={() => {
+                handleCountrySelect(country);
+              }}
               type="button"
             >
               <span>{country.flag}</span>
@@ -354,9 +392,9 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
         </DropdownContainer>
       </div>
     );
-  }
+  },
 );
 
-PhoneInput.displayName = 'PhoneInput';
+PhoneInput.displayName = "PhoneInput";
 
 export default PhoneInput;

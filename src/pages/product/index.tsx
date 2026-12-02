@@ -6,6 +6,7 @@ import ProductResourcesSection from "./resources/product-resources-section";
 
 const ProductMainContainer = styled.div`
   width: 100%;
+
   /* padding: ${({ theme }) =>
     `${theme.spacing[64]} ${theme.spacing["128"]}`}; */
 `;

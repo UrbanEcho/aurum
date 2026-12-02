@@ -1,14 +1,14 @@
-import styled, { css } from 'styled-components';
-import type { FormFieldSize } from './types';
-import AppTheme from '@/lib/theme';
+import styled, { css } from "styled-components";
+
+import type { FormFieldSize } from "./types";
+import AppTheme from "@/styles/theme";
 
 // Size configurations
 const sizeStyles = {
   small: css`
     height: 32px;
-    padding: 0 ${AppTheme.spacing['12']};
-    ${AppTheme.typography.label['14/regular']};
-    
+    padding: 0 ${AppTheme.spacing["12"]};
+
     .input-icon {
       width: 16px;
       height: 16px;
@@ -16,9 +16,8 @@ const sizeStyles = {
   `,
   medium: css`
     height: 40px;
-    padding: 0 ${AppTheme.spacing['16']};
-    ${AppTheme.typography.label['16/regular']};
-    
+    padding: 0 ${AppTheme.spacing["16"]};
+
     .input-icon {
       width: 18px;
       height: 18px;
@@ -26,9 +25,8 @@ const sizeStyles = {
   `,
   large: css`
     height: 48px;
-    padding: 0 ${AppTheme.spacing['20']};
-    ${AppTheme.typography.label['16/regular']};
-    
+    padding: 0 ${AppTheme.spacing["20"]};
+
     .input-icon {
       width: 20px;
       height: 20px;
@@ -59,43 +57,54 @@ export const InputContainer = styled.div<{
   display: flex;
   align-items: center;
   width: 100%;
-  /* border: 1px solid ${props => 
-    props.$error ? props.$errorBorderColor : 
-    props.$success ? props.$successBorderColor : 
-    props.$borderColor
-  }; */
-  /* border-radius: 6px; */
-  /* background-color: ${props => props.$disabled ? props.$disabledBgColor : props.$bgColor}; */
-  transition: all 0.2s ease-in-out;
-  
-  /* ${({ $size }) => sizeStyles[$size]} */
 
+  /* border: 1px solid ${(props) =>
+    props.$error
+      ? props.$errorBorderColor
+      : props.$success
+        ? props.$successBorderColor
+        : props.$borderColor}; */
+
+  /* border-radius: 6px; */
+
+  /* background-color: ${(props) =>
+    props.$disabled ? props.$disabledBgColor : props.$bgColor}; */
+  transition: all 0.2s ease-in-out;
+
+  /* ${({ $size }) => sizeStyles[$size]} */
   &:hover:not(:focus-within) {
-    /* border-color: ${props => 
-      props.$error ? props.$errorBorderColor : 
-      props.$success ? props.$successBorderColor : 
-      props.$focusBorderColor
-    }; */
+    /* border-color: ${(props) =>
+      props.$error
+        ? props.$errorBorderColor
+        : props.$success
+          ? props.$successBorderColor
+          : props.$focusBorderColor}; */
   }
 
   &:focus-within {
     outline: none;
-    /* border-color: ${props => 
-      props.$error ? props.$errorBorderColor : 
-      props.$success ? props.$successBorderColor : 
-      props.$focusBorderColor
-    }; */
-    /* box-shadow: 0 0 0 3px ${props => 
-      props.$error ? `${props.$errorBorderColor}20` : 
-      props.$success ? `${props.$successBorderColor}20` : 
-      `${props.$focusBorderColor}20`
-    }; */
+
+    /* border-color: ${(props) =>
+      props.$error
+        ? props.$errorBorderColor
+        : props.$success
+          ? props.$successBorderColor
+          : props.$focusBorderColor}; */
+
+    /* box-shadow: 0 0 0 3px ${(props) =>
+      props.$error
+        ? `${props.$errorBorderColor}20`
+        : props.$success
+          ? `${props.$successBorderColor}20`
+          : `${props.$focusBorderColor}20`}; */
   }
 
-  ${props => props.$disabled && css`
-    cursor: not-allowed;
-    opacity: 0.6;
-  `}
+  ${(props) =>
+    props.$disabled &&
+    css`
+      cursor: not-allowed;
+      opacity: 0.6;
+    `}
 `;
 
 export const StyledInput = styled.input<{
@@ -109,22 +118,27 @@ export const StyledInput = styled.input<{
   border: none;
   outline: none;
   background: transparent;
-  color: ${props => props.disabled ? props.$disabledTextColor : props.$textColor};
+  color: ${(props) =>
+    props.disabled ? props.$disabledTextColor : props.$textColor};
   font-family: inherit;
   font-size: inherit;
   font-weight: inherit;
   line-height: inherit;
 
-  /* ${props => props.$hasLeftIcon && css`
-    padding-left: ${AppTheme.spacing['08']};
-  `}
+  /* ${(props) =>
+    props.$hasLeftIcon &&
+    css`
+      padding-left: ${AppTheme.spacing["08"]};
+    `}
 
-  ${props => props.$hasRightIcon && css`
-    padding-right: ${AppTheme.spacing['08']};
-  `} */
+  ${(props) =>
+    props.$hasRightIcon &&
+    css`
+      padding-right: ${AppTheme.spacing["08"]};
+    `} */
 
   &::placeholder {
-    color: ${props => props.$placeholderColor};
+    color: ${(props) => props.$placeholderColor};
     opacity: 1;
   }
 
@@ -132,37 +146,37 @@ export const StyledInput = styled.input<{
     cursor: not-allowed;
   }
 
-  // Remove default styling for various input types
+  /* Remove default styling for various input types */
+
   &[type="search"] {
     appearance: none;
-    -webkit-appearance: none;
-    
+
     &::-webkit-search-decoration,
     &::-webkit-search-cancel-button {
-      -webkit-appearance: none;
+      appearance: none;
     }
   }
 
   &[type="number"] {
     appearance: textfield;
-    -moz-appearance: textfield;
-    
+
     &::-webkit-outer-spin-button,
     &::-webkit-inner-spin-button {
-      -webkit-appearance: none;
+      appearance: none;
       margin: 0;
     }
   }
 
-  // Password input styles
+  /* Password input styles */
+
   &[type="password"] {
-    font-family: text-security-disc;
+    font-family: text-security-disc, sans-serif;
     -webkit-text-security: disc;
   }
 `;
 
 export const InputIcon = styled.div<{
-  $position: 'left' | 'right';
+  $position: "left" | "right";
   $iconColor: string;
   $size: FormFieldSize;
 }>`
@@ -170,25 +184,21 @@ export const InputIcon = styled.div<{
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  color: ${props => props.$iconColor};
-  
-  ${props => props.$position === 'left' && css`
-    margin-left: ${props.$size === 'large' ? AppTheme.spacing['20'] : 
-                  props.$size === 'medium' ? AppTheme.spacing['16'] : 
-                  AppTheme.spacing['12']};
-  `}
-
-  ${props => props.$position === 'right' && css`
-    margin-right: ${props.$size === 'large' ? AppTheme.spacing['20'] : 
-                   props.$size === 'medium' ? AppTheme.spacing['16'] : 
-                   AppTheme.spacing['12']};
-  `}
+  color: ${(props) => props.$iconColor};
 
   svg {
-    width: ${props => props.$size === 'large' ? '20px' : 
-                     props.$size === 'medium' ? '18px' : '16px'};
-    height: ${props => props.$size === 'large' ? '20px' : 
-                      props.$size === 'medium' ? '18px' : '16px'};
+    width: ${(props) =>
+      props.$size === "large"
+        ? "20px"
+        : props.$size === "medium"
+          ? "18px"
+          : "16px"};
+    height: ${(props) =>
+      props.$size === "large"
+        ? "20px"
+        : props.$size === "medium"
+          ? "18px"
+          : "16px"};
   }
 `;
 
@@ -201,23 +211,23 @@ export const StyledTextarea = styled.textarea<{
   $textColor: string;
   $disabledTextColor: string;
   $placeholderColor: string;
-  $resize: 'none' | 'both' | 'horizontal' | 'vertical';
+  $resize: "none" | "both" | "horizontal" | "vertical";
 }>`
   width: 100%;
   flex: 1;
   min-height: 80px;
-  padding: ${AppTheme.spacing['12']} ${AppTheme.spacing['16']};
+  padding: ${AppTheme.spacing["12"]} ${AppTheme.spacing["16"]};
   border: none;
   outline: none;
   background: transparent;
-  color: ${props => props.disabled ? props.$disabledTextColor : props.$textColor};
+  color: ${(props) =>
+    props.disabled ? props.$disabledTextColor : props.$textColor};
   font-family: ${AppTheme.typography.fontFamily.body};
-  ${AppTheme.typography.paragraph['16/400']};
-  resize: ${props => props.$resize};
+  resize: ${(props) => props.$resize};
   line-height: 1.5;
 
   &::placeholder {
-    color: ${props => props.$placeholderColor};
+    color: ${(props) => props.$placeholderColor};
     opacity: 1;
   }
 
@@ -225,7 +235,7 @@ export const StyledTextarea = styled.textarea<{
     cursor: not-allowed;
   }
 
-  // Remove default scrollbar styling
+  /* Remove default scrollbar styling */
   &::-webkit-scrollbar {
     width: 6px;
   }
@@ -235,7 +245,7 @@ export const StyledTextarea = styled.textarea<{
   }
 
   &::-webkit-scrollbar-thumb {
-    background-color: rgba(0, 0, 0, 0.2);
+    background-color: rgb(0 0 0 / 20%);
     border-radius: 3px;
   }
 `;

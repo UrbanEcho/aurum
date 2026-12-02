@@ -1,4 +1,87 @@
-# React + TypeScript + Vite
+# Aurum
+
+React + TypeScript app built with Vite.
+
+## Prerequisites
+
+Install [Node.js](https://nodejs.org/) **20.19 or later**, or **22.12 or later**. Vite 8 does not run on older Node versions.
+
+Check that Node is available:
+
+```bash
+node --version
+```
+
+## Install pnpm
+
+### Linux
+
+Official installer (bash or zsh):
+
+```bash
+curl -fsSL https://get.pnpm.io/install.sh | sh -
+```
+
+Close the terminal and open a new one so `pnpm` is on your `PATH`, then confirm:
+
+```bash
+pnpm --version
+```
+
+If Node.js is already installed, you can use Corepack instead:
+
+```bash
+corepack enable
+corepack prepare pnpm@latest --activate
+```
+
+### Windows
+
+In PowerShell:
+
+```powershell
+iwr https://get.pnpm.io/install.ps1 -useb | iex
+```
+
+Close PowerShell and open a new window, then confirm:
+
+```powershell
+pnpm --version
+```
+
+With [winget](https://learn.microsoft.com/en-us/windows/package-manager/winget/):
+
+```powershell
+winget install --id pnpm.pnpm -e
+```
+
+If npm is already available, this works on both Windows and Linux:
+
+```bash
+npm install -g pnpm
+```
+
+## Run the project
+
+From the repository root:
+
+```bash
+pnpm install
+pnpm dev
+```
+
+Vite prints a local URL (usually http://localhost:5173). Open that in a browser.
+
+Other scripts:
+
+| Command | What it does |
+| --- | --- |
+| `pnpm dev` | Start the dev server with hot reload |
+| `pnpm build` | Typecheck and build for production |
+| `pnpm preview` | Serve the production build locally |
+| `pnpm lint` | Run Oxlint |
+
+## React + TypeScript + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
